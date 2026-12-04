@@ -24,7 +24,6 @@ domain:taobao
 domain:tmall
 domain:unicom
 domain:weibo
-domain:xihuan
 domain:xn--1qqw23a
 domain:xn--3bst00m
 domain:xn--3ds443g
@@ -432,6 +431,7 @@ domain:95588.com
 domain:95598pay.com
 domain:95ykf.com
 domain:962.net
+domain:96225.com
 domain:9718.com
 domain:97973.com
 domain:97ting.com
@@ -1690,6 +1690,7 @@ domain:cxmt.com
 domain:cy.com
 domain:cyagen.com
 domain:cybtc.com
+domain:cyctapp.com
 domain:cydiabc.top
 domain:cyol.com
 domain:cyol.net
@@ -2207,6 +2208,7 @@ domain:flycua.com
 domain:flyme.com
 domain:flymeauto.com
 domain:fm365.com
+domain:fmetro.net
 domain:fn-mart.com
 domain:fnjiasu.com
 domain:fnnas.com
@@ -2337,6 +2339,7 @@ domain:fymallqa7.com
 domain:fymallqa9.com
 domain:fzaqjy.com
 domain:fzfinancing.com
+domain:fzmtr.com
 domain:fzwqq.com
 domain:gaapqcloud.com
 domain:gaishitongshu.com
@@ -2518,6 +2521,7 @@ domain:gzmtr.com
 domain:gzmtrticket.com
 domain:gztv.com
 domain:gzwanju.com
+domain:gzyct.com
 domain:gzyowin.com
 domain:h2os.com
 domain:h3c.com
@@ -2653,6 +2657,7 @@ domain:hkmanga.com
 domain:hktheone.com
 domain:hlgdata.com
 domain:hlzqgs.com
+domain:hmhpay.com
 domain:hn-cbec.com
 domain:hnacargo.com
 domain:hnair.com
@@ -2804,6 +2809,9 @@ domain:hzchengdun.com
 domain:hzchengdun.net
 domain:hzdtv.tv
 domain:hzman.net
+domain:hzmetro.com
+domain:hzmetro.net
+domain:i-amtr.com
 domain:i360mall.com
 domain:i3839.com
 domain:i8tq.com
@@ -4829,6 +4837,7 @@ domain:szfw.org
 domain:szhdy.com
 domain:szhk.com
 domain:szlcsc.com
+domain:szlhtram.com
 domain:szmc.net
 domain:sznews.com
 domain:szpgm.com
@@ -5842,8 +5851,11 @@ domain:xjoycity.com
 domain:xkw.com
 domain:xmcdn.com
 domain:xmcimg.com
+domain:xmecard.com
+domain:xmgdjt.net
 domain:xmhouse.com
 domain:xmoj.tech
+domain:xn--ces58mzziik1c.com
 domain:xn0.cc
 domain:xnpic.com
 domain:xopenbeta.com

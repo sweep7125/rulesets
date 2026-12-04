@@ -80,7 +80,6 @@ domain:bcn
 domain:bd
 domain:be
 domain:beats
-domain:bentley
 domain:berlin
 domain:bestbuy
 domain:bf
@@ -164,7 +163,6 @@ domain:cx
 domain:cy
 domain:cymru
 domain:cz
-domain:dabur
 domain:dad
 domain:dating
 domain:datsun
@@ -187,7 +185,6 @@ domain:do
 domain:domains
 domain:dtv
 domain:dubai
-domain:dunlop
 domain:dupont
 domain:durban
 domain:dvag
@@ -285,7 +282,6 @@ domain:hangout
 domain:hbo
 domain:hdfc
 domain:hdfcbank
-domain:helsinki
 domain:hermes
 domain:hisamitsu
 domain:hitachi
@@ -347,7 +343,6 @@ domain:jo
 domain:joburg
 domain:jp
 domain:jprs
-domain:juniper
 domain:kddi
 domain:ke
 domain:kerryhotels
@@ -377,7 +372,6 @@ domain:la
 domain:lacaixa
 domain:lamborghini
 domain:lamer
-domain:lancaster
 domain:landrover
 domain:lanxess
 domain:lasalle
@@ -394,7 +388,6 @@ domain:li
 domain:lidl
 domain:lilly
 domain:lincoln
-domain:lipsy
 domain:lk
 domain:locker
 domain:locus
@@ -460,7 +453,6 @@ domain:mz
 domain:na
 domain:nab
 domain:nagoya
-domain:natura
 domain:nba
 domain:nc
 domain:ne
@@ -533,7 +525,6 @@ domain:pnc
 domain:pohl
 domain:porn
 domain:pr
-domain:pramerica
 domain:praxi
 domain:prof
 domain:progressive
@@ -546,7 +537,6 @@ domain:py
 domain:qa
 domain:quebec
 domain:re
-domain:redstone
 domain:redumbrella
 domain:reliance
 domain:rexroth
@@ -596,7 +586,6 @@ domain:sg
 domain:sh
 domain:shangrila
 domain:sharp
-domain:shaw
 domain:shell
 domain:shia
 domain:si
@@ -718,7 +707,6 @@ domain:williamhill
 domain:windows
 domain:wine
 domain:wme
-domain:wolterskluwer
 domain:woodside
 domain:ws
 domain:wtc

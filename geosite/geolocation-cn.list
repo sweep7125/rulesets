@@ -25,7 +25,6 @@ domain:taobao
 domain:tmall
 domain:unicom
 domain:weibo
-domain:xihuan
 domain:xn--8y0a063a
 domain:xn--9krt00a
 domain:xn--fiq64b
@@ -475,6 +474,7 @@ domain:95598.cn
 domain:95598pay.com
 domain:95ykf.com
 domain:962.net
+domain:96225.com
 domain:9718.com
 domain:97973.com
 domain:97ting.com
@@ -2047,6 +2047,8 @@ domain:cxzx10086.cn
 domain:cy.com
 domain:cyagen.com
 domain:cybtc.com
+domain:cyctapp.cn
+domain:cyctapp.com
 domain:cydiabc.top
 domain:cyol.com
 domain:cyol.net
@@ -2668,6 +2670,7 @@ domain:flyme.cn
 domain:flyme.com
 domain:flymeauto.com
 domain:fm365.com
+domain:fmetro.net
 domain:fn-mart.com
 domain:fnjiasu.com
 domain:fnnas.com
@@ -2804,6 +2807,7 @@ domain:fymallqa7.com
 domain:fymallqa9.com
 domain:fzaqjy.com
 domain:fzfinancing.com
+domain:fzmtr.com
 domain:fzwqq.com
 domain:gaapqcloud.com
 domain:gaishitongshu.com
@@ -3032,6 +3036,8 @@ domain:gzmtrticket.com
 domain:gztv.com
 domain:gzurl.cn
 domain:gzwanju.com
+domain:gzyct.com
+domain:gzyctyxgs.cn
 domain:gzyowin.com
 domain:h2os.com
 domain:h3c.com
@@ -3188,6 +3194,7 @@ domain:hkmanga.com
 domain:hktheone.com
 domain:hlgdata.com
 domain:hlzqgs.com
+domain:hmhpay.com
 domain:hmxs.cn
 domain:hn-cbec.com
 domain:hnacargo.com
@@ -3386,6 +3393,10 @@ domain:hzchengdun.com
 domain:hzchengdun.net
 domain:hzdtv.tv
 domain:hzman.net
+domain:hzmetro.cn
+domain:hzmetro.com
+domain:hzmetro.net
+domain:i-amtr.com
 domain:i2oo.cn
 domain:i360mall.com
 domain:i3839.com
@@ -5826,6 +5837,7 @@ domain:szhdy.com
 domain:szhk.com
 domain:szjlc.cn
 domain:szlcsc.com
+domain:szlhtram.com
 domain:szmc.net
 domain:sznews.com
 domain:szpgm.com
@@ -7034,8 +7046,11 @@ domain:xkw.com
 domain:xlcx.cn
 domain:xmcdn.com
 domain:xmcimg.com
+domain:xmecard.com
+domain:xmgdjt.net
 domain:xmhouse.com
 domain:xmoj.tech
+domain:xn--ces58mzziik1c.com
 domain:xn--fiq53l6wcx3kp9bc7joo6apn8a.cn
 domain:xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s
 domain:xn--fiq53l90et9fpncc7joo6apn8a.cn
@@ -7100,6 +7115,7 @@ domain:y43f6.cn
 domain:yaduo.com
 domain:yahui.cc
 domain:yamibo.com
+domain:yangct.cn
 domain:yangkeduo.com
 domain:yangshipin.cn
 domain:yangtse.com
@@ -7750,6 +7766,7 @@ domain:dicos.com.cn
 domain:diditaxi.com.cn
 domain:dnspod.com.cn
 domain:dnsv1.com.cn
+domain:dongguantong.com.cn
 domain:drcnet.com.cn
 domain:dt.dbankcloud.ru
 domain:dtsbc.com.cn
@@ -7832,6 +7849,7 @@ domain:hwclouds.org.cn
 domain:hx168.com.cn
 domain:hxb.com.cn
 domain:hypergryph.com.cn
+domain:hzmetro.com.cn
 domain:i618.com.cn
 domain:ibytepluses.com.cn
 domain:icbc.com.cn
@@ -7899,6 +7917,8 @@ domain:mirrors.yun-idc.com
 domain:mlzt.com.cn
 domain:modex.com.cn
 domain:msjyfund.com.cn
+domain:mtr.bj.cn
+domain:mtrsz.com.cn
 domain:myhwclouds.com.cn
 domain:mypaas.com.cn
 domain:nbd.com.cn
@@ -7979,6 +7999,7 @@ domain:seeed.com.cn
 domain:seeedstudio.com.cn
 domain:sf-tech.com.cn
 domain:sgcc.com.cn
+domain:shanghaipass.com.cn
 domain:shopoppo.com.cn
 domain:shuyifuwu.com.cn
 domain:sina.com.cn
@@ -8063,6 +8084,8 @@ domain:xiaomidns.com.cn
 domain:xiaomiinc.com.cn
 domain:xinminweekly.com.cn
 domain:xkb.com.cn
+domain:xmgdjt.com.cn
+domain:xmgdjt.net.cn
 domain:xuexi365.com.cn
 domain:xyzq.com.cn
 domain:ydsc.com.cn
