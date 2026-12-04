@@ -7,12 +7,12 @@
   "entries": {
     "geoip/abuse.list": {
       "destination": "geoip-abuse.mrs",
-      "oid": "35f947d179a7a738f151f88aac4145ae7874544b",
+      "oid": "960266872e3839fd228d32e9e943478c1ce21ca3",
       "output": "geoip-abuse.mrs"
     },
     "geoip/ad.list": {
       "destination": "geoip-ad.mrs",
-      "oid": "e66d931537696509555958d5f95ed400e02f3821",
+      "oid": "506b6f5dca7ec219b24ff1766cd9e6316b5fb6bd",
       "output": "geoip-ad.mrs"
     },
     "geoip/additional-telegram-ips.list": {
@@ -22,37 +22,37 @@
     },
     "geoip/ae.list": {
       "destination": "geoip-ae.mrs",
-      "oid": "ccfcb2fdfa71d530499415004c6916122e2d83dc",
+      "oid": "6ab5ace4bd022351b888368ca7acdb5974e52e3d",
       "output": "geoip-ae.mrs"
     },
     "geoip/af.list": {
       "destination": "geoip-af.mrs",
-      "oid": "7b16eb4fb8360cca0a692a0d11d18edc9ee75a93",
+      "oid": "b977675c614c4174e29df6c10efa43437116ad08",
       "output": "geoip-af.mrs"
     },
     "geoip/ag.list": {
       "destination": "geoip-ag.mrs",
-      "oid": "61120a87988c7346ce3833df1af9f1384e01e6ee",
+      "oid": "b3f845fab743d5e4f570fa53e8f996ab61f831c9",
       "output": "geoip-ag.mrs"
     },
     "geoip/ai.list": {
       "destination": "geoip-ai.mrs",
-      "oid": "5df41f5007443939e7dc8220b885f10ad59d0eeb",
+      "oid": "886a5beacd9de097a5375381c7b1123e14ad8c2f",
       "output": "geoip-ai.mrs"
     },
     "geoip/al.list": {
       "destination": "geoip-al.mrs",
-      "oid": "eaa9971dd673d85a148fc6548c1c182ca16e306d",
+      "oid": "d0c0a9968e41b3ecdd2e96434688eb7e4675c6f8",
       "output": "geoip-al.mrs"
     },
     "geoip/am.list": {
       "destination": "geoip-am.mrs",
-      "oid": "9f829bbca9d1e93ee3937feedd0ff1c212a27d24",
+      "oid": "a8f3ee4080d14cd15324c90490f1f519ff92d641",
       "output": "geoip-am.mrs"
     },
     "geoip/ao.list": {
       "destination": "geoip-ao.mrs",
-      "oid": "472d6ec84d4168c347285dd20d493b5442dc4d3f",
+      "oid": "725befe34b18f7201af11cd3d028772846d064f1",
       "output": "geoip-ao.mrs"
     },
     "geoip/aq.list": {
@@ -62,7 +62,7 @@
     },
     "geoip/ar.list": {
       "destination": "geoip-ar.mrs",
-      "oid": "924dc5b3d6902f678ed9a33395db45b6ff757b62",
+      "oid": "444ae637c97460c327d70f816aade44dcd0bcbea",
       "output": "geoip-ar.mrs"
     },
     "geoip/as.list": {
@@ -72,12 +72,12 @@
     },
     "geoip/at.list": {
       "destination": "geoip-at.mrs",
-      "oid": "84a11c6bfbd9fdb888e2388c10567fe95c6588ed",
+      "oid": "e59a4c9406aa34fd59b7e2a6a22c1399dd7cc108",
       "output": "geoip-at.mrs"
     },
     "geoip/au.list": {
       "destination": "geoip-au.mrs",
-      "oid": "b39ba1ea80bc256146092280df48c8287950e170",
+      "oid": "12642aef6a2217fb42dd079debde2d6ce00d8f47",
       "output": "geoip-au.mrs"
     },
     "geoip/aw.list": {
@@ -92,27 +92,27 @@
     },
     "geoip/az.list": {
       "destination": "geoip-az.mrs",
-      "oid": "90b47d55d6d453a75c34a9abec047911c764f1dd",
+      "oid": "f2dfed1affac4176488b24c4893b238cea43164b",
       "output": "geoip-az.mrs"
     },
     "geoip/ba.list": {
       "destination": "geoip-ba.mrs",
-      "oid": "cab9765ec81446abfc783636dbe7265116816db8",
+      "oid": "f190e8dce55a7a3fd1812740a2ce04a581941033",
       "output": "geoip-ba.mrs"
     },
     "geoip/bb.list": {
       "destination": "geoip-bb.mrs",
-      "oid": "034ae5b8b547d18ea963dbc4b895435b712377c8",
+      "oid": "5a19f4c770676b9c4e60c45fb6483cd34b756d21",
       "output": "geoip-bb.mrs"
     },
     "geoip/bd.list": {
       "destination": "geoip-bd.mrs",
-      "oid": "24dbb8b4a42c696be9420d74caad5a941d43bf78",
+      "oid": "63d5c621291bdea09fafa7af868ee62d4d63fc7b",
       "output": "geoip-bd.mrs"
     },
     "geoip/be.list": {
       "destination": "geoip-be.mrs",
-      "oid": "bd09d42f007b477c140be534d862a580452c3886",
+      "oid": "22cb0074a4d9d7874065d0012683013210f8cb13",
       "output": "geoip-be.mrs"
     },
     "geoip/bf.list": {
@@ -122,12 +122,12 @@
     },
     "geoip/bg.list": {
       "destination": "geoip-bg.mrs",
-      "oid": "5ac9faa632f603fa0bdf12bae335f216d232bfd1",
+      "oid": "e3a39212563f536246e451af7244154bd966803d",
       "output": "geoip-bg.mrs"
     },
     "geoip/bh.list": {
       "destination": "geoip-bh.mrs",
-      "oid": "7b587e33eb201d4528f759c9ae857444d783e893",
+      "oid": "6c9cbcc0531359d03a7848a28344708002abc4a2",
       "output": "geoip-bh.mrs"
     },
     "geoip/bi.list": {
@@ -142,7 +142,7 @@
     },
     "geoip/bl.list": {
       "destination": "geoip-bl.mrs",
-      "oid": "b12a65551454952ccddf5449c88119f35b654c3c",
+      "oid": "6927e42c6fc629044b9618cc3b608828580dc2f2",
       "output": "geoip-bl.mrs"
     },
     "geoip/bm.list": {
@@ -157,7 +157,7 @@
     },
     "geoip/bo.list": {
       "destination": "geoip-bo.mrs",
-      "oid": "93b4fb69bad508efee3522af69402d5b4fc127c1",
+      "oid": "67846d918f9c488e46894f4ed4b7167a41d827e4",
       "output": "geoip-bo.mrs"
     },
     "geoip/bq.list": {
@@ -167,7 +167,7 @@
     },
     "geoip/br.list": {
       "destination": "geoip-br.mrs",
-      "oid": "c2fa2d0b9aff26b289024cf8951cd8540de785a8",
+      "oid": "ca5ae28ff89dbb8275e2285fa6ff67af974380f9",
       "output": "geoip-br.mrs"
     },
     "geoip/bs.list": {
@@ -192,17 +192,17 @@
     },
     "geoip/by.list": {
       "destination": "geoip-by.mrs",
-      "oid": "6f569f915b304ddbe650b281f053450475d42661",
+      "oid": "ed0da23015206a94c9cc726888f64fb1a52880f3",
       "output": "geoip-by.mrs"
     },
     "geoip/bz.list": {
       "destination": "geoip-bz.mrs",
-      "oid": "1beed0eeed2851775f716c64a0027a0abcfbde45",
+      "oid": "6e5b5af8d03847f526e4a4c00c1800183886510f",
       "output": "geoip-bz.mrs"
     },
     "geoip/ca.list": {
       "destination": "geoip-ca.mrs",
-      "oid": "8a7825ffa29de660dd2329d3083dac726f2edc11",
+      "oid": "da9e9b8d406d2d36567fc190d2ac31be5c7be4f9",
       "output": "geoip-ca.mrs"
     },
     "geoip/cc.list": {
@@ -227,7 +227,7 @@
     },
     "geoip/ch.list": {
       "destination": "geoip-ch.mrs",
-      "oid": "97f153c2459b2cae0fbd985f03a2715a109451d0",
+      "oid": "e423a6c76668d3a1e14c5c4d4122e2e2834cc30d",
       "output": "geoip-ch.mrs"
     },
     "geoip/ci.list": {
@@ -242,12 +242,12 @@
     },
     "geoip/cl.list": {
       "destination": "geoip-cl.mrs",
-      "oid": "1de9685bcd80fafed7394b39e89e469c1e412630",
+      "oid": "a29e66c61cd33f4e66bc125e71ad94f44233c261",
       "output": "geoip-cl.mrs"
     },
     "geoip/cloudflare.list": {
       "destination": "geoip-cloudflare.mrs",
-      "oid": "02c2e4913123ef422f25fc443e4f0d2f4b979bd5",
+      "oid": "5dee1eb4f82e476d52b68c05af973d68c35cd0dd",
       "output": "geoip-cloudflare.mrs"
     },
     "geoip/cloudfront.list": {
@@ -262,17 +262,17 @@
     },
     "geoip/cn.list": {
       "destination": "geoip-cn.mrs",
-      "oid": "36afaffec9c6cdf5e86c05edf3730624d10492a7",
+      "oid": "969bb7904058f7d1b13d005672a4adc8e94ed353",
       "output": "geoip-cn.mrs"
     },
     "geoip/co.list": {
       "destination": "geoip-co.mrs",
-      "oid": "8c08bc1892c1ea4c38016a07582876d104db63ef",
+      "oid": "600c4e00e30ac85cdd366c7ad45239a1aa2d6d44",
       "output": "geoip-co.mrs"
     },
     "geoip/cr.list": {
       "destination": "geoip-cr.mrs",
-      "oid": "b331fa4dbe39f69b651cf83e256b56f935f51bea",
+      "oid": "3763dd9e5efa996e9a38bbd7ca74277fda236e34",
       "output": "geoip-cr.mrs"
     },
     "geoip/cu.list": {
@@ -287,7 +287,7 @@
     },
     "geoip/cw.list": {
       "destination": "geoip-cw.mrs",
-      "oid": "442587818db80343f304233b715b54170972412d",
+      "oid": "74ef93fe0a6098a06c953cdaddc01a4ac3eaa546",
       "output": "geoip-cw.mrs"
     },
     "geoip/cx.list": {
@@ -297,22 +297,22 @@
     },
     "geoip/cy.list": {
       "destination": "geoip-cy.mrs",
-      "oid": "1c8082bb350599b00d992706d9df9251ad77da99",
+      "oid": "3cb2336bbd7f31314a4547db65df10731f372409",
       "output": "geoip-cy.mrs"
     },
     "geoip/cz.list": {
       "destination": "geoip-cz.mrs",
-      "oid": "38bc8fb60ca8c38b8267aa9ef0e567c3005396a2",
+      "oid": "1aab3ae0257b5671296372a39b9bdd0f1c3a8625",
       "output": "geoip-cz.mrs"
     },
     "geoip/davoyan-ru.list": {
       "destination": "geoip-davoyan-ru.mrs",
-      "oid": "04b82d0bbfc76c92d27595c0c54167b83f58a9ce",
+      "oid": "2ed472e3ace581011b089b63a3697621e7cd8438",
       "output": "geoip-davoyan-ru.mrs"
     },
     "geoip/de.list": {
       "destination": "geoip-de.mrs",
-      "oid": "d84ca8411bbb73b837f50425e2693ac561d1c63c",
+      "oid": "70dbc40173f5bf1ad65975ac350f5b24ae812075",
       "output": "geoip-de.mrs"
     },
     "geoip/discord-voice.list": {
@@ -327,37 +327,37 @@
     },
     "geoip/dk.list": {
       "destination": "geoip-dk.mrs",
-      "oid": "00d6b3c806636b43dc4502e897c81cfae792a9e3",
+      "oid": "5b09d3a9fe65b711516a9238475c53f5cb0aad3b",
       "output": "geoip-dk.mrs"
     },
     "geoip/dm.list": {
       "destination": "geoip-dm.mrs",
-      "oid": "12b793708c7a7aada568d0309ddda9091a308e27",
+      "oid": "20fe9f415f57b22972caa7b5d05d04dc029d8015",
       "output": "geoip-dm.mrs"
     },
     "geoip/do.list": {
       "destination": "geoip-do.mrs",
-      "oid": "5dcca453849908126a1fbed5e9e7137bdb1780ad",
+      "oid": "b1aeaaca68583b2bd831bcf54b7e5a1015d4f3e8",
       "output": "geoip-do.mrs"
     },
     "geoip/dz.list": {
       "destination": "geoip-dz.mrs",
-      "oid": "6bcaa369ed456fc6e5fcd63522d1089d3257e5d0",
+      "oid": "bf52ccddf74768066e3758cdd19c938d9d1e41e0",
       "output": "geoip-dz.mrs"
     },
     "geoip/ec.list": {
       "destination": "geoip-ec.mrs",
-      "oid": "447f5cd7fdf78578809e61ef45fc01558bb10298",
+      "oid": "af8b45a34083b65b4e3f0bd17c483879bc73e7cf",
       "output": "geoip-ec.mrs"
     },
     "geoip/ee.list": {
       "destination": "geoip-ee.mrs",
-      "oid": "71ccd233691fdd6799f526247f40934cb88ef284",
+      "oid": "fcef649e3fade1e205f661476e7db5fc13dd18d5",
       "output": "geoip-ee.mrs"
     },
     "geoip/eg.list": {
       "destination": "geoip-eg.mrs",
-      "oid": "9e104cf43248b86a9d08c968cb6a631b84f2a57e",
+      "oid": "cc1eb1cd7372b4ec9d4931220b7ccb3aa7e9c728",
       "output": "geoip-eg.mrs"
     },
     "geoip/eh.list": {
@@ -372,7 +372,7 @@
     },
     "geoip/es.list": {
       "destination": "geoip-es.mrs",
-      "oid": "441e466b5c16f330293fe0ce4765cb92f08f563b",
+      "oid": "283d8708fced6a4f7a6e9f3703534f85375230fb",
       "output": "geoip-es.mrs"
     },
     "geoip/et.list": {
@@ -392,7 +392,7 @@
     },
     "geoip/fi.list": {
       "destination": "geoip-fi.mrs",
-      "oid": "7148eed4cd8f13dc3649d0bb08dc72ad694003a8",
+      "oid": "0bbba7a38af9c0ffdc80431a5276647b75ef8832",
       "output": "geoip-fi.mrs"
     },
     "geoip/fj.list": {
@@ -402,7 +402,7 @@
     },
     "geoip/fk.list": {
       "destination": "geoip-fk.mrs",
-      "oid": "d3a0d1b7df131d655997ccb65f067f5550d8b9cb",
+      "oid": "d8f20c6bec83790c19755e916c6ffc1eeaba1a5c",
       "output": "geoip-fk.mrs"
     },
     "geoip/fm.list": {
@@ -417,7 +417,7 @@
     },
     "geoip/fr.list": {
       "destination": "geoip-fr.mrs",
-      "oid": "97796cf586848beae97c17064668e65318f2de6c",
+      "oid": "f9c08da47ff5190295ecd54ba1b6c0a38a97b2d1",
       "output": "geoip-fr.mrs"
     },
     "geoip/ga.list": {
@@ -427,7 +427,7 @@
     },
     "geoip/gb.list": {
       "destination": "geoip-gb.mrs",
-      "oid": "775e6bc1dfa9821424066ca47a47d3a98fbbcc9a",
+      "oid": "41e78f54b8e0622e519428359466ed529cb28c24",
       "output": "geoip-gb.mrs"
     },
     "geoip/gd.list": {
@@ -437,17 +437,17 @@
     },
     "geoip/ge.list": {
       "destination": "geoip-ge.mrs",
-      "oid": "91f9259459abc33a598dce65233203354e03ada9",
+      "oid": "fafd25993277e89a9a7e586ccdaa3b6996e8d4f1",
       "output": "geoip-ge.mrs"
     },
     "geoip/gf.list": {
       "destination": "geoip-gf.mrs",
-      "oid": "6fe2182db67ac9c071b07ec959fd5ce30e2be854",
+      "oid": "c58d2d47c1aad64a6068445d65b856b0929a50d9",
       "output": "geoip-gf.mrs"
     },
     "geoip/gg.list": {
       "destination": "geoip-gg.mrs",
-      "oid": "1d16f379c16b4210ebf818c7fc19bd523f73d60a",
+      "oid": "382a122cd35b73197ca0d9934e329e12b4c810a1",
       "output": "geoip-gg.mrs"
     },
     "geoip/gh.list": {
@@ -477,12 +477,12 @@
     },
     "geoip/google.list": {
       "destination": "geoip-google.mrs",
-      "oid": "42f06ac87dc9bf6e362df35694577a81e4bfb307",
+      "oid": "55abd43ee5fffbb69e5976bebeeb06a63d8b6df5",
       "output": "geoip-google.mrs"
     },
     "geoip/gp.list": {
       "destination": "geoip-gp.mrs",
-      "oid": "cc8ab5500a9f42df773fcd5b0e9099ffdef5792e",
+      "oid": "9aa64d4d2a7bb1d8cac41209a8c2901452e94ae0",
       "output": "geoip-gp.mrs"
     },
     "geoip/gq.list": {
@@ -492,7 +492,7 @@
     },
     "geoip/gr.list": {
       "destination": "geoip-gr.mrs",
-      "oid": "e9bf34e2bdabe7c0221a58cdfe33745c364a4273",
+      "oid": "d81b68c95ccaa47c5f3f24482e8390ceb744d778",
       "output": "geoip-gr.mrs"
     },
     "geoip/gs.list": {
@@ -502,12 +502,12 @@
     },
     "geoip/gt.list": {
       "destination": "geoip-gt.mrs",
-      "oid": "cc4adf9e7a14075054d0bfa8e86d7f1464a23623",
+      "oid": "52680eba7eecd5563bc3489936f9b0068f3dc31e",
       "output": "geoip-gt.mrs"
     },
     "geoip/gu.list": {
       "destination": "geoip-gu.mrs",
-      "oid": "16606862e6a8b3078fa3b55beff4b7d42e930960",
+      "oid": "0e0df94bde3a3c97f95975a786c5044fa3bdfabe",
       "output": "geoip-gu.mrs"
     },
     "geoip/gw.list": {
@@ -522,7 +522,7 @@
     },
     "geoip/hk.list": {
       "destination": "geoip-hk.mrs",
-      "oid": "a0a894ffc4c27bb2928459d09d8012641ecc5588",
+      "oid": "9624ff8cdeda6266214f459aa7d6aae2b8913911",
       "output": "geoip-hk.mrs"
     },
     "geoip/hm.list": {
@@ -532,12 +532,12 @@
     },
     "geoip/hn.list": {
       "destination": "geoip-hn.mrs",
-      "oid": "519c81684d0797edb2fdffa8e306a904c484dd41",
+      "oid": "bafe3182e8b201626d34a7fe25ffe4fd936ac92d",
       "output": "geoip-hn.mrs"
     },
     "geoip/hr.list": {
       "destination": "geoip-hr.mrs",
-      "oid": "75bce45308168e786bf73b361ce8178586854d38",
+      "oid": "df2dc76bf7f175ec39dfdf61ab5acfb7e9b0fce8",
       "output": "geoip-hr.mrs"
     },
     "geoip/ht.list": {
@@ -547,22 +547,22 @@
     },
     "geoip/hu.list": {
       "destination": "geoip-hu.mrs",
-      "oid": "11b5b988c0b92087c5c62ef908d9d2aeb1db1ca9",
+      "oid": "50426295ff563375dd732fc8dc29c58b9fe5debf",
       "output": "geoip-hu.mrs"
     },
     "geoip/id.list": {
       "destination": "geoip-id.mrs",
-      "oid": "be5ac486fafb6e66f7307556a898c8f2db31fb16",
+      "oid": "9f97d885dcbee15c235a1f3ba91fc0dc7caf6339",
       "output": "geoip-id.mrs"
     },
     "geoip/ie.list": {
       "destination": "geoip-ie.mrs",
-      "oid": "531bfc85cada1cbb453da65c31aa0cc20d171e1f",
+      "oid": "7f846d4272ac799e47fe5447fb3c141e7b63c88e",
       "output": "geoip-ie.mrs"
     },
     "geoip/il.list": {
       "destination": "geoip-il.mrs",
-      "oid": "f30d9467c55efb4e0d89db1703fd2661e8c0783c",
+      "oid": "1f9fcffc4b9ef4e0bff7fb40ecef1db0899e6e8d",
       "output": "geoip-il.mrs"
     },
     "geoip/im.list": {
@@ -572,7 +572,7 @@
     },
     "geoip/in.list": {
       "destination": "geoip-in.mrs",
-      "oid": "1dffeceef013b9c399d34ca4b06e62c3f12dc106",
+      "oid": "bba7695702f85e241c912c55ca39651bc500d3e0",
       "output": "geoip-in.mrs"
     },
     "geoip/io.list": {
@@ -587,42 +587,42 @@
     },
     "geoip/ir.list": {
       "destination": "geoip-ir.mrs",
-      "oid": "3002f857272630cfca29a780cd9acc20154ff186",
+      "oid": "d628712b0c435b93216d4b1840673d09de09fed9",
       "output": "geoip-ir.mrs"
     },
     "geoip/is.list": {
       "destination": "geoip-is.mrs",
-      "oid": "018ebcf33fb86d26bad93b1f55933ffcc27a63f2",
+      "oid": "ebbda394240ad02f69a7600e299a786303e9933b",
       "output": "geoip-is.mrs"
     },
     "geoip/it.list": {
       "destination": "geoip-it.mrs",
-      "oid": "f7efb9b91a6c3a0c394a333333149c3da2423d0b",
+      "oid": "b17c7cc20dee9da2a60714d31f567189dfbec454",
       "output": "geoip-it.mrs"
     },
     "geoip/je.list": {
       "destination": "geoip-je.mrs",
-      "oid": "0890a5ffbd563a209131d932d06b0946670f0cd9",
+      "oid": "80e527a06989090868a3dec6e00fae2df3ed7ed0",
       "output": "geoip-je.mrs"
     },
     "geoip/jm.list": {
       "destination": "geoip-jm.mrs",
-      "oid": "5244b01769d32b052011cdabbf1c3ee767492ec9",
+      "oid": "e5dec9f667486080287f00d599b5081c0365a95c",
       "output": "geoip-jm.mrs"
     },
     "geoip/jo.list": {
       "destination": "geoip-jo.mrs",
-      "oid": "57e738a9fbfd757e0d1967b182c0e2711c5a7723",
+      "oid": "4b92a7fb45541b296912bf78dbd05a83b513e067",
       "output": "geoip-jo.mrs"
     },
     "geoip/jp.list": {
       "destination": "geoip-jp.mrs",
-      "oid": "e913f943d3e91c693632b4a922a0ad8f5485f01e",
+      "oid": "e9e5cc2c2aa06ad7babc20444e1eecac8a9ee284",
       "output": "geoip-jp.mrs"
     },
     "geoip/ke.list": {
       "destination": "geoip-ke.mrs",
-      "oid": "099db07f44035b953904ca94e9bb66bfdf87d9bd",
+      "oid": "81927cf160cbcbb74d43842c80bcff7e309f5fc9",
       "output": "geoip-ke.mrs"
     },
     "geoip/kg.list": {
@@ -632,7 +632,7 @@
     },
     "geoip/kh.list": {
       "destination": "geoip-kh.mrs",
-      "oid": "7714c6485ee7effac9aba860bd4d8b61cfbf2110",
+      "oid": "1e876b1eeff372dd2490e041d38ffefc48c06264",
       "output": "geoip-kh.mrs"
     },
     "geoip/ki.list": {
@@ -647,7 +647,7 @@
     },
     "geoip/kn.list": {
       "destination": "geoip-kn.mrs",
-      "oid": "e68b369a6c0700410bfcbdef687209d29016c4b8",
+      "oid": "96520790a0469263af1de425d606e5f24afdfca7",
       "output": "geoip-kn.mrs"
     },
     "geoip/kp.list": {
@@ -657,12 +657,12 @@
     },
     "geoip/kr.list": {
       "destination": "geoip-kr.mrs",
-      "oid": "d21d041ab9a2ddc0a73f5872b4203061347c9911",
+      "oid": "e6b6a8ff49f15b9684bec359fc142076149ef57d",
       "output": "geoip-kr.mrs"
     },
     "geoip/kw.list": {
       "destination": "geoip-kw.mrs",
-      "oid": "6bf9621420fc6a178960967464f43ccca33943d7",
+      "oid": "d77755fe297f74625940bc25638db544ae572873",
       "output": "geoip-kw.mrs"
     },
     "geoip/ky.list": {
@@ -672,7 +672,7 @@
     },
     "geoip/kz.list": {
       "destination": "geoip-kz.mrs",
-      "oid": "abf799dc332e1244568f5b4afd4fd0838f1d45ef",
+      "oid": "18c77b9e15dd503a82fb5c53e681fbd6306a7032",
       "output": "geoip-kz.mrs"
     },
     "geoip/la.list": {
@@ -682,12 +682,12 @@
     },
     "geoip/lb.list": {
       "destination": "geoip-lb.mrs",
-      "oid": "d6bfc58b3bd16b7e8a3a8a6773e064564f93bfc4",
+      "oid": "9e45df87711ef1aa2dde258e19eeaec8d719f2ef",
       "output": "geoip-lb.mrs"
     },
     "geoip/lc.list": {
       "destination": "geoip-lc.mrs",
-      "oid": "cb310258d23ceeb07baf866a8bafb9d0eb922775",
+      "oid": "cd596dd7badead6176fa4b0ab0498e70811ab4c8",
       "output": "geoip-lc.mrs"
     },
     "geoip/li.list": {
@@ -697,7 +697,7 @@
     },
     "geoip/lk.list": {
       "destination": "geoip-lk.mrs",
-      "oid": "7cc5ec69ec55ad8c1206932d2fb00dcd03dd7fac",
+      "oid": "3b898c81c406de70c452eb865e263e8a0725dbb3",
       "output": "geoip-lk.mrs"
     },
     "geoip/lr.list": {
@@ -712,17 +712,17 @@
     },
     "geoip/lt.list": {
       "destination": "geoip-lt.mrs",
-      "oid": "a6153f7e7c18056ae53ec65b96281959b8799f58",
+      "oid": "79819ec59fa8518ae3192ee4b7f04cb805b6ce3b",
       "output": "geoip-lt.mrs"
     },
     "geoip/lu.list": {
       "destination": "geoip-lu.mrs",
-      "oid": "b40aa6bbbc83e957d554f7e0b63cb1197c9ea11d",
+      "oid": "0941bfe6cebd508ac50ce766af1533325a924a8a",
       "output": "geoip-lu.mrs"
     },
     "geoip/lv.list": {
       "destination": "geoip-lv.mrs",
-      "oid": "4d657e001ae08da39be7549862db7e301fa4654e",
+      "oid": "3634593b6c0fae7b0821bfc5ea8aae8be0bbabca",
       "output": "geoip-lv.mrs"
     },
     "geoip/ly.list": {
@@ -732,7 +732,7 @@
     },
     "geoip/ma.list": {
       "destination": "geoip-ma.mrs",
-      "oid": "1a81a1736e785915e20ef010667a6550a3ea9e6d",
+      "oid": "4d031070471ed3b83230cb9ef705b353f5fef454",
       "output": "geoip-ma.mrs"
     },
     "geoip/mc.list": {
@@ -742,7 +742,7 @@
     },
     "geoip/md.list": {
       "destination": "geoip-md.mrs",
-      "oid": "5cc0f29578302dda07946fa3bda861055cf15c4c",
+      "oid": "479a99e3f928d94c7df87f55148a9c8263022855",
       "output": "geoip-md.mrs"
     },
     "geoip/me.list": {
@@ -762,12 +762,12 @@
     },
     "geoip/mh.list": {
       "destination": "geoip-mh.mrs",
-      "oid": "73dba5c2c9366267b69e7bcff5a9e73bee9ee27b",
+      "oid": "a609fab082215db5a665bbb5cf30fa19adbbd0be",
       "output": "geoip-mh.mrs"
     },
     "geoip/mk.list": {
       "destination": "geoip-mk.mrs",
-      "oid": "55653a4e02a4452ee456888a076d3855fcfab80e",
+      "oid": "5b68897c0337b9499d66093411f666323d9fa5e0",
       "output": "geoip-mk.mrs"
     },
     "geoip/ml.list": {
@@ -777,7 +777,7 @@
     },
     "geoip/mm.list": {
       "destination": "geoip-mm.mrs",
-      "oid": "f53b15d9e27a09e610c97b37f4fa47326cbb55e3",
+      "oid": "14ccd7e9a2f03493845ef08a206e46611674c92e",
       "output": "geoip-mm.mrs"
     },
     "geoip/mn.list": {
@@ -792,12 +792,12 @@
     },
     "geoip/mp.list": {
       "destination": "geoip-mp.mrs",
-      "oid": "979a791abbf0056d09c6dc002d9de874f64e495d",
+      "oid": "23996e9559b74916a7568926dc2b812dfe465b0e",
       "output": "geoip-mp.mrs"
     },
     "geoip/mq.list": {
       "destination": "geoip-mq.mrs",
-      "oid": "0f89074dd964140d715741082a49b8de0908ad48",
+      "oid": "0b7f686b43248bbc115cbe34a03b0cf96be23068",
       "output": "geoip-mq.mrs"
     },
     "geoip/mr.list": {
@@ -817,7 +817,7 @@
     },
     "geoip/mu.list": {
       "destination": "geoip-mu.mrs",
-      "oid": "ebc8a080bd2874fe0a8b2213139c27802467a240",
+      "oid": "eeff3c0d4426f6cde5f714adcd4c69ad8a740dc5",
       "output": "geoip-mu.mrs"
     },
     "geoip/mv.list": {
@@ -832,12 +832,12 @@
     },
     "geoip/mx.list": {
       "destination": "geoip-mx.mrs",
-      "oid": "381c534f64aa1fbe6bb4269b62e0d9f8d5cf1388",
+      "oid": "a31546e65eeaf7db7ddc6d0584514684fab337f3",
       "output": "geoip-mx.mrs"
     },
     "geoip/my.list": {
       "destination": "geoip-my.mrs",
-      "oid": "f3eefd251cd1e9deb49abb676f9fff36c98380bd",
+      "oid": "98e0b120e2d9316ae5f7457e4ab2dba94c705174",
       "output": "geoip-my.mrs"
     },
     "geoip/mz.list": {
@@ -847,7 +847,7 @@
     },
     "geoip/na.list": {
       "destination": "geoip-na.mrs",
-      "oid": "0cbe926a0305fa49880303d3e229d090c95b80c2",
+      "oid": "bd39dac23257f6fea76c1a1455c27e050549b2cf",
       "output": "geoip-na.mrs"
     },
     "geoip/nc.list": {
@@ -872,7 +872,7 @@
     },
     "geoip/ng.list": {
       "destination": "geoip-ng.mrs",
-      "oid": "97f09fa43c2ae12e39c638489f19a7a101ec4474",
+      "oid": "9e19466b5b77583349be887a0403c0cd2cff2712",
       "output": "geoip-ng.mrs"
     },
     "geoip/ni.list": {
@@ -882,17 +882,17 @@
     },
     "geoip/nl.list": {
       "destination": "geoip-nl.mrs",
-      "oid": "48aca5b6177e29aeb5160091c9e82906a9255404",
+      "oid": "72226d5f7b58836a484dc988566abf89c9c47d7d",
       "output": "geoip-nl.mrs"
     },
     "geoip/no.list": {
       "destination": "geoip-no.mrs",
-      "oid": "d3ce4d2daf7b50c75f21c498f097804113883e02",
+      "oid": "b3d401fcde6452b99add5d80df6610148cd683b0",
       "output": "geoip-no.mrs"
     },
     "geoip/np.list": {
       "destination": "geoip-np.mrs",
-      "oid": "f5c19637141fff1c38eca42dd5483de4b4f8a227",
+      "oid": "86d4d50d2276fd544e4dc5dbfb9972359cf808b4",
       "output": "geoip-np.mrs"
     },
     "geoip/nr.list": {
@@ -902,17 +902,17 @@
     },
     "geoip/nu.list": {
       "destination": "geoip-nu.mrs",
-      "oid": "e2b7abe7ba3c48ea0a45b54d34eefef691b710a1",
+      "oid": "aa8dc0248e371522cc898832dde9894db2ea1547",
       "output": "geoip-nu.mrs"
     },
     "geoip/nz.list": {
       "destination": "geoip-nz.mrs",
-      "oid": "c2be6926d8a01ec164d7c8a9a8c54d845e2dbad7",
+      "oid": "dcb69f29f5af33f3e1e9315ddca355b4740aad56",
       "output": "geoip-nz.mrs"
     },
     "geoip/om.list": {
       "destination": "geoip-om.mrs",
-      "oid": "e965f36599e6f7bcc67fe895b0a926e9e05f9cd8",
+      "oid": "ba7c881114a5779e2a8d56e5e8cd5d288e544b1e",
       "output": "geoip-om.mrs"
     },
     "geoip/pa.list": {
@@ -922,7 +922,7 @@
     },
     "geoip/pe.list": {
       "destination": "geoip-pe.mrs",
-      "oid": "9bd328aea5c50965bcc3365027f7dfc88d7c9f1d",
+      "oid": "efeee19a6a785c13e66d65a98ad9fb6793816066",
       "output": "geoip-pe.mrs"
     },
     "geoip/pf.list": {
@@ -932,22 +932,22 @@
     },
     "geoip/pg.list": {
       "destination": "geoip-pg.mrs",
-      "oid": "32a0d881c409580b951428b0b85a5644041e78ad",
+      "oid": "566e757f68bfa5a940d27cca67ef9531aeffc562",
       "output": "geoip-pg.mrs"
     },
     "geoip/ph.list": {
       "destination": "geoip-ph.mrs",
-      "oid": "df676fd971f1c3936b517377cf5374bca36d0c15",
+      "oid": "3b1b8d046f7d1ad963a816a643160e372fe0349d",
       "output": "geoip-ph.mrs"
     },
     "geoip/pk.list": {
       "destination": "geoip-pk.mrs",
-      "oid": "71aaf5578b63a79d7c218a832adcfdcd7c42c945",
+      "oid": "4f022978d6f3ad416a17642439ad4dcad164a1a8",
       "output": "geoip-pk.mrs"
     },
     "geoip/pl.list": {
       "destination": "geoip-pl.mrs",
-      "oid": "5eef77c29fa94e835975eeaf176b103d3f3d1820",
+      "oid": "edc1edeaaf7f529ee0c7fb45c799aa72e0ebbb12",
       "output": "geoip-pl.mrs"
     },
     "geoip/pm.list": {
@@ -962,7 +962,7 @@
     },
     "geoip/pr.list": {
       "destination": "geoip-pr.mrs",
-      "oid": "110912f8d0f98b9be561ac6dedd98eabb523fdb0",
+      "oid": "1a540dbe5c757cf786019de9819fb35e34d300de",
       "output": "geoip-pr.mrs"
     },
     "geoip/private.list": {
@@ -972,12 +972,12 @@
     },
     "geoip/ps.list": {
       "destination": "geoip-ps.mrs",
-      "oid": "0b78f4eefe2c9119a77f0346994a2413bb58ad84",
+      "oid": "bd2ebb9a43f7a9d653df80ada5c56992643b28ee",
       "output": "geoip-ps.mrs"
     },
     "geoip/pt.list": {
       "destination": "geoip-pt.mrs",
-      "oid": "5d078aec2b0b308d7b50699755bebf7f9bf363c1",
+      "oid": "767fc288cfd257d4565025d2c018a9863bca8a9c",
       "output": "geoip-pt.mrs"
     },
     "geoip/pw.list": {
@@ -987,17 +987,17 @@
     },
     "geoip/py.list": {
       "destination": "geoip-py.mrs",
-      "oid": "9b9a4b2230faf82e0b08125ef2fd0966639d5dd8",
+      "oid": "0a82b2e63dff6d1ed4e2884e770e12e2de14b6ab",
       "output": "geoip-py.mrs"
     },
     "geoip/qa.list": {
       "destination": "geoip-qa.mrs",
-      "oid": "305d0c4de02d10786ab8d6287c0c610cc355ac90",
+      "oid": "2813f8c736c1703949457064e5c4beee363c714c",
       "output": "geoip-qa.mrs"
     },
     "geoip/re.list": {
       "destination": "geoip-re.mrs",
-      "oid": "69790c5aeb0b900a235ca472f251bba6905b90b7",
+      "oid": "395d0cf2b8bb879279946f7be6f4d06e32e22776",
       "output": "geoip-re.mrs"
     },
     "geoip/refilter-community.list": {
@@ -1012,17 +1012,17 @@
     },
     "geoip/ro.list": {
       "destination": "geoip-ro.mrs",
-      "oid": "bb966aef46c5bf26c293c11c93b691851d497a61",
+      "oid": "4dde48db96c136302b2c0492f0ec8118ba30779d",
       "output": "geoip-ro.mrs"
     },
     "geoip/rs.list": {
       "destination": "geoip-rs.mrs",
-      "oid": "a7df5baec6bb232b16fd41da14445e0a2e85ed15",
+      "oid": "822e2313721c819f0191b1c106e1a370377eeb1a",
       "output": "geoip-rs.mrs"
     },
     "geoip/ru.list": {
       "destination": "geoip-ru.mrs",
-      "oid": "01ab0f0773d15b4a02ff111c8c9f6ed767aa898f",
+      "oid": "e7921a1c89be97de7ca01684d2b00e7e8938f647",
       "output": "geoip-ru.mrs"
     },
     "geoip/rw.list": {
@@ -1032,7 +1032,7 @@
     },
     "geoip/sa.list": {
       "destination": "geoip-sa.mrs",
-      "oid": "bbb8037ea60e88e096ac2926e922ab4c77a92ff8",
+      "oid": "4f1376f45fad9e1a7af21b93c22babc51cc01779",
       "output": "geoip-sa.mrs"
     },
     "geoip/sb.list": {
@@ -1042,7 +1042,7 @@
     },
     "geoip/sc.list": {
       "destination": "geoip-sc.mrs",
-      "oid": "5895affc265f4b2a29800b6771e580009b8f46f1",
+      "oid": "c7d2a0235dceaaaab9c9baba871bf7bbd4f63472",
       "output": "geoip-sc.mrs"
     },
     "geoip/sd.list": {
@@ -1052,12 +1052,12 @@
     },
     "geoip/se.list": {
       "destination": "geoip-se.mrs",
-      "oid": "34f389d0b7cc6778369fe900f405d30f8c35a254",
+      "oid": "51f0b50bd577be65888e4b69b0930281dab8be96",
       "output": "geoip-se.mrs"
     },
     "geoip/sg.list": {
       "destination": "geoip-sg.mrs",
-      "oid": "937d00811466d8a62cad9af622808cbf4de251ba",
+      "oid": "978e0fb4ca9853ce0948a9aa6e19ed38ae0698e3",
       "output": "geoip-sg.mrs"
     },
     "geoip/sh.list": {
@@ -1067,7 +1067,7 @@
     },
     "geoip/si.list": {
       "destination": "geoip-si.mrs",
-      "oid": "4eba49773d1f3bb8fd960952f4eb100123cdebe3",
+      "oid": "5a262aa0247254348fc35776e6735948becaa97e",
       "output": "geoip-si.mrs"
     },
     "geoip/sj.list": {
@@ -1077,7 +1077,7 @@
     },
     "geoip/sk.list": {
       "destination": "geoip-sk.mrs",
-      "oid": "9aae498607612e0e724030ef77313256805cc673",
+      "oid": "69291f4b243250bcbe3cecea8bdb9232f060390b",
       "output": "geoip-sk.mrs"
     },
     "geoip/sl.list": {
@@ -1087,7 +1087,7 @@
     },
     "geoip/sm.list": {
       "destination": "geoip-sm.mrs",
-      "oid": "615a68efce8858dc8270f9ff5f1ac958a84a8b88",
+      "oid": "00c8596156872a6108d66351ffa250267378c7bb",
       "output": "geoip-sm.mrs"
     },
     "geoip/sn.list": {
@@ -1117,7 +1117,7 @@
     },
     "geoip/sv.list": {
       "destination": "geoip-sv.mrs",
-      "oid": "e11a79830a44c9507a9a9de02c662899589ba9b7",
+      "oid": "ee03bfbeec599aa3467b8e9f41aa1c05fea607ee",
       "output": "geoip-sv.mrs"
     },
     "geoip/sx.list": {
@@ -1162,12 +1162,12 @@
     },
     "geoip/th.list": {
       "destination": "geoip-th.mrs",
-      "oid": "04946882b4f2087fa26fa6e610065e34d4a17b44",
+      "oid": "f01d1555748dfe3dabd75d8e3c003f3fab0d3698",
       "output": "geoip-th.mrs"
     },
     "geoip/tj.list": {
       "destination": "geoip-tj.mrs",
-      "oid": "90cb51856b97a968f587697cd29811f204df5c3f",
+      "oid": "13d4821efe3d8f7ad49fd8063069aa07aea55b93",
       "output": "geoip-tj.mrs"
     },
     "geoip/tk.list": {
@@ -1182,7 +1182,7 @@
     },
     "geoip/tm.list": {
       "destination": "geoip-tm.mrs",
-      "oid": "cdf58a39afdcf6462fb1d97acf285da9556502b2",
+      "oid": "97b766346eeb3d80655c55bc2ae2bd701b6fce80",
       "output": "geoip-tm.mrs"
     },
     "geoip/tn.list": {
@@ -1197,12 +1197,12 @@
     },
     "geoip/tor.list": {
       "destination": "geoip-tor.mrs",
-      "oid": "5976af12f0af6438cd43ff921edf023ab1be987d",
+      "oid": "0a2d856ff18c96380bb64a329ed753380f4080b5",
       "output": "geoip-tor.mrs"
     },
     "geoip/tr.list": {
       "destination": "geoip-tr.mrs",
-      "oid": "7c72349b554f6d004a9687554b08ea71db3f277c",
+      "oid": "9bdf03ef218c4255577e5c858f2756c49d5568d2",
       "output": "geoip-tr.mrs"
     },
     "geoip/tt.list": {
@@ -1217,7 +1217,7 @@
     },
     "geoip/tw.list": {
       "destination": "geoip-tw.mrs",
-      "oid": "061675302f8d3953834cb012c0dfae4f65c85398",
+      "oid": "13b38736552098902b97b34dc04a87c2ed02b81f",
       "output": "geoip-tw.mrs"
     },
     "geoip/twitter.list": {
@@ -1232,7 +1232,7 @@
     },
     "geoip/ua.list": {
       "destination": "geoip-ua.mrs",
-      "oid": "a107a80185f73204ee4e9b7ccb4cc444211c2be6",
+      "oid": "7236346d94ff0c7d769afbd8b5fe9f44d9427055",
       "output": "geoip-ua.mrs"
     },
     "geoip/ug.list": {
@@ -1247,17 +1247,17 @@
     },
     "geoip/us.list": {
       "destination": "geoip-us.mrs",
-      "oid": "0fbb4d735b9fb36f78aaa88db9ce39bdf7cc478b",
+      "oid": "489033973265348d10d36a9147159501972a7559",
       "output": "geoip-us.mrs"
     },
     "geoip/uy.list": {
       "destination": "geoip-uy.mrs",
-      "oid": "bb5ddf9f427924a106cac64b79d387de15557b6f",
+      "oid": "fa6e03fe7c30a5fd145ddf3ad545ca29c3df0e7f",
       "output": "geoip-uy.mrs"
     },
     "geoip/uz.list": {
       "destination": "geoip-uz.mrs",
-      "oid": "62223017cc429705e19f7014a8848fb8d9a0af55",
+      "oid": "e0cf0f670e55ff14abbabf281fad6ee74b8d2794",
       "output": "geoip-uz.mrs"
     },
     "geoip/va.list": {
@@ -1272,22 +1272,22 @@
     },
     "geoip/ve.list": {
       "destination": "geoip-ve.mrs",
-      "oid": "356d59cc448c6d3af6d4419fa56c4aeb1fa73711",
+      "oid": "5fb935c14f0830a7dd1266763598192c2fc04a62",
       "output": "geoip-ve.mrs"
     },
     "geoip/vg.list": {
       "destination": "geoip-vg.mrs",
-      "oid": "969b0ccae462f73d325bd1d5d8542b69a18da54c",
+      "oid": "0d4be0d674ab17dabc2ed0e81cb8958eeaac4c08",
       "output": "geoip-vg.mrs"
     },
     "geoip/vi.list": {
       "destination": "geoip-vi.mrs",
-      "oid": "32ca2782614f4859365051e1636e2fa94613e5b3",
+      "oid": "74bc71da508d10ca64ba6eb76d47c3233ed98beb",
       "output": "geoip-vi.mrs"
     },
     "geoip/vn.list": {
       "destination": "geoip-vn.mrs",
-      "oid": "515b45e6984c0366f9ac75b1214ef035b4ded055",
+      "oid": "fe4a23702b0c81ca1a09a7900845182cf337e245",
       "output": "geoip-vn.mrs"
     },
     "geoip/vu.list": {
@@ -1312,27 +1312,27 @@
     },
     "geoip/xk.list": {
       "destination": "geoip-xk.mrs",
-      "oid": "0650f10655f421c0df29eff30dabb939c5c4e076",
+      "oid": "c622ff96380ebe732e06689dfcbf3157dcfdce75",
       "output": "geoip-xk.mrs"
     },
     "geoip/ye.list": {
       "destination": "geoip-ye.mrs",
-      "oid": "4247e0f98e99fcb3941b094cca969c2132ab2a77",
+      "oid": "4819e95d0112bb7b65d726b1ed87e37fa2db1e6b",
       "output": "geoip-ye.mrs"
     },
     "geoip/yt.list": {
       "destination": "geoip-yt.mrs",
-      "oid": "3c77f6c8aada0e10f806fa70bad0f515f33b5b0d",
+      "oid": "3f2df466a4cc76e71ed4cfad6891350b4f519b2b",
       "output": "geoip-yt.mrs"
     },
     "geoip/za.list": {
       "destination": "geoip-za.mrs",
-      "oid": "ed11a9bb54367ed074165a812c7f526c21fdd498",
+      "oid": "bd25b60cc4dfcbc2daa8cdf407f3b03eb85450fa",
       "output": "geoip-za.mrs"
     },
     "geoip/zm.list": {
       "destination": "geoip-zm.mrs",
-      "oid": "cd4aa4a8716823d3ce12b0d7d1af5027d0e0c616",
+      "oid": "f867600c1dc1f5422774c9ed5f45f8eb3deaacd3",
       "output": "geoip-zm.mrs"
     },
     "geoip/zw.list": {
@@ -1477,7 +1477,7 @@
     },
     "geosite/abuse-full.list": {
       "destination": "geosite-abuse-full.mrs",
-      "oid": "c94ea346b1d07538238350d9a93b0dac841ab7bd",
+      "oid": "718736296bc34ae75fbdb6fdd5c868daa9efa6e0",
       "output": "geosite-abuse-full.mrs"
     },
     "geosite/accuweather.list": {
@@ -2532,7 +2532,7 @@
     },
     "geosite/category-bank-ru.list": {
       "destination": "geosite-category-bank-ru.mrs",
-      "oid": "0ac1815bb1745f0449bd62f1fadc6c786e0a47c4",
+      "oid": "319e31d0b46f87325534be6cb24ff4ce624caa1f",
       "output": "geosite-category-bank-ru.mrs"
     },
     "geosite/category-betting-ru.list": {
@@ -2692,7 +2692,7 @@
     },
     "geosite/category-finance.list": {
       "destination": "geosite-category-finance.mrs",
-      "oid": "39717ca6fb6784e6be15182434decebea8a89415",
+      "oid": "c08f35706b9ca76d4a6bbccc10ab7bc99e0065b9",
       "output": "geosite-category-finance.mrs"
     },
     "geosite/category-flight-simulator.list": {
@@ -2932,7 +2932,7 @@
     },
     "geosite/category-ru.list": {
       "destination": "geosite-category-ru.mrs",
-      "oid": "dbbf77b8fdae53350b50a63da8e0100c371a3198",
+      "oid": "6226bcb56e91d821652ac1015ce9d625adf3a8bb",
       "output": "geosite-category-ru.mrs"
     },
     "geosite/category-scholar-!cn.list": {
@@ -3302,7 +3302,7 @@
     },
     "geosite/cn.list": {
       "destination": "geosite-cn.mrs",
-      "oid": "3a2a610f2c9755608b84e84561c76b7e0efe46f7",
+      "oid": "9ea616fbe416a2ce8ba22eb69f60f5e3c72e1a4c",
       "output": "geosite-cn.mrs"
     },
     "geosite/cnb.list": {
@@ -3562,7 +3562,7 @@
     },
     "geosite/davoyan-banned.list": {
       "destination": "geosite-davoyan-banned.mrs",
-      "oid": "58423a939d44b0a5b02d6c5b24013292a0143d3e",
+      "oid": "6430b13286902edde3625d4cab60b719ecf3e8e1",
       "output": "geosite-davoyan-banned.mrs"
     },
     "geosite/davoyan-category-ru.list": {
@@ -4402,12 +4402,12 @@
     },
     "geosite/geolocation-!cn.list": {
       "destination": "geosite-geolocation-!cn.mrs",
-      "oid": "3b74615c45bc3475a3e37c98ce5f4ff3aa8219b9",
+      "oid": "5278492fa20df7a945f3d48d7150df2effe5f2ab",
       "output": "geosite-geolocation-!cn.mrs"
     },
     "geosite/geolocation-cn.list": {
       "destination": "geosite-geolocation-cn.mrs",
-      "oid": "04363803934bafff8e19f50b7db1f9cac42ddee7",
+      "oid": "544c806c18ced6aa84e8086a81eb99b9d30be33d",
       "output": "geosite-geolocation-cn.mrs"
     },
     "geosite/gettyimages.list": {
@@ -6522,12 +6522,12 @@
     },
     "geosite/oisd-big.list": {
       "destination": "geosite-oisd-big.mrs",
-      "oid": "6e3985e460677ff5c01fc74289adca48172bb2ad",
+      "oid": "7074a629b67370d14c8a26705cbb0f01ad93fbac",
       "output": "geosite-oisd-big.mrs"
     },
     "geosite/oisd-small.list": {
       "destination": "geosite-oisd-small.mrs",
-      "oid": "d9f3d07c9eb9efeb5e750d96b2b34b2e39eb41ce",
+      "oid": "7537487f9d86d6a0150a6bd9fd5505ad7745dfae",
       "output": "geosite-oisd-small.mrs"
     },
     "geosite/ok.list": {
@@ -7037,7 +7037,7 @@
     },
     "geosite/qihoo360.list": {
       "destination": "geosite-qihoo360.mrs",
-      "oid": "cf7cb9b86a449f99d453cc453945edb982dc4263",
+      "oid": "64e270276b60906cbaf86ca643727a127a00a7e5",
       "output": "geosite-qihoo360.mrs"
     },
     "geosite/qimao.list": {
@@ -8202,7 +8202,7 @@
     },
     "geosite/tif-full.list": {
       "destination": "geosite-tif-full.mrs",
-      "oid": "288fca16d52c0f23d8c35fce9687ac0820d647e5",
+      "oid": "b6db4f935b529596b6e99a90f9542410d06eb67f",
       "output": "geosite-tif-full.mrs"
     },
     "geosite/tiktok.list": {
@@ -8227,12 +8227,12 @@
     },
     "geosite/tld-!cn.list": {
       "destination": "geosite-tld-!cn.mrs",
-      "oid": "01134a111fcfbcaef485253d1bb482fda2b95aeb",
+      "oid": "c87116b80a0bc28f857e29b615e40a7c38a30546",
       "output": "geosite-tld-!cn.mrs"
     },
     "geosite/tld-cn.list": {
       "destination": "geosite-tld-cn.mrs",
-      "oid": "ef59bef348c98f2be2b7bfdb696dae8bdbddcd68",
+      "oid": "83ed1c174059bee70157abf246a5d96bdc9d007b",
       "output": "geosite-tld-cn.mrs"
     },
     "geosite/tld-opennic.list": {
