@@ -7,7 +7,7 @@
   "entries": {
     "geoip/abuse.list": {
       "destination": "geoip-abuse.mrs",
-      "oid": "960266872e3839fd228d32e9e943478c1ce21ca3",
+      "oid": "fb144d5571f170314ba0e6d770066c0fe6bc2996",
       "output": "geoip-abuse.mrs"
     },
     "geoip/ad.list": {
@@ -307,7 +307,7 @@
     },
     "geoip/davoyan-ru.list": {
       "destination": "geoip-davoyan-ru.mrs",
-      "oid": "2ed472e3ace581011b089b63a3697621e7cd8438",
+      "oid": "d8e5de3fa956202698d223980dc58307b5cdd7a1",
       "output": "geoip-davoyan-ru.mrs"
     },
     "geoip/de.list": {
@@ -1477,7 +1477,7 @@
     },
     "geosite/abuse-full.list": {
       "destination": "geosite-abuse-full.mrs",
-      "oid": "718736296bc34ae75fbdb6fdd5c868daa9efa6e0",
+      "oid": "201e642a47aa634010767d8b7b8fec68d9e6ca63",
       "output": "geosite-abuse-full.mrs"
     },
     "geosite/accuweather.list": {
@@ -2362,7 +2362,7 @@
     },
     "geosite/bybit.list": {
       "destination": "geosite-bybit.mrs",
-      "oid": "0055ab341210d0e2e0bcbd2d5dc45a43d2db7bbd",
+      "oid": "516c2c7ce0880c90025447eecbed0aa3b54ce807",
       "output": "geosite-bybit.mrs"
     },
     "geosite/bytedance-ai-!cn.list": {
@@ -2457,7 +2457,7 @@
     },
     "geosite/category-ads-and-telemetry.list": {
       "destination": "geosite-category-ads-and-telemetry.mrs",
-      "oid": "8af3fe3722b5f773ac9d85dacdd19b9dcdf779b3",
+      "oid": "84db29168465d99f126c5154ba1c253632562be4",
       "output": "geosite-category-ads-and-telemetry.mrs"
     },
     "geosite/category-ads-ir.list": {
@@ -2467,17 +2467,17 @@
     },
     "geosite/category-ads.list": {
       "destination": "geosite-category-ads.mrs",
-      "oid": "71fb192a993fe77a9cfcebfb6cce8123ed31c932",
+      "oid": "d156aec9866cfe38025d557731430cfd63b5ca1b",
       "output": "geosite-category-ads.mrs"
     },
     "geosite/category-ai-!cn.list": {
       "destination": "geosite-category-ai-!cn.mrs",
-      "oid": "f62f32c64957e3c6e7c3d0eadbbdb6993304f0bf",
+      "oid": "6572550d48b92d1ada563cfa56aeeba19d159a7b",
       "output": "geosite-category-ai-!cn.mrs"
     },
     "geosite/category-ai-chat-!cn.list": {
       "destination": "geosite-category-ai-chat-!cn.mrs",
-      "oid": "f62f32c64957e3c6e7c3d0eadbbdb6993304f0bf",
+      "oid": "6572550d48b92d1ada563cfa56aeeba19d159a7b",
       "output": "geosite-category-ai-chat-!cn.mrs"
     },
     "geosite/category-ai-cn.list": {
@@ -2602,7 +2602,7 @@
     },
     "geosite/category-cryptocurrency.list": {
       "destination": "geosite-category-cryptocurrency.mrs",
-      "oid": "a70edbc4e2b67bf0bab6a217b15b31b9415f927c",
+      "oid": "4dfbf5a977c75c41e3b6da63354cd72cea8240ae",
       "output": "geosite-category-cryptocurrency.mrs"
     },
     "geosite/category-ddns.list": {
@@ -3012,7 +3012,7 @@
     },
     "geosite/category-telemetry.list": {
       "destination": "geosite-category-telemetry.mrs",
-      "oid": "291ee6e683388756a12ec07b55a1572c7ffe22c9",
+      "oid": "747438bcf5e713469380ca02b190d2ac37b41c12",
       "output": "geosite-category-telemetry.mrs"
     },
     "geosite/category-tm.list": {
@@ -3302,7 +3302,7 @@
     },
     "geosite/cn.list": {
       "destination": "geosite-cn.mrs",
-      "oid": "9ea616fbe416a2ce8ba22eb69f60f5e3c72e1a4c",
+      "oid": "19afe08f0faf7cd49c3a51cf580854c0b76240db",
       "output": "geosite-cn.mrs"
     },
     "geosite/cnb.list": {
@@ -3567,7 +3567,7 @@
     },
     "geosite/davoyan-category-ru.list": {
       "destination": "geosite-davoyan-category-ru.mrs",
-      "oid": "f72f56e072167568eca7d330e1eb9e724adad34b",
+      "oid": "8826bd66350c7345a50ab4aeb5235cc79d06d7a0",
       "output": "geosite-davoyan-category-ru.mrs"
     },
     "geosite/dazn.list": {
@@ -4402,12 +4402,12 @@
     },
     "geosite/geolocation-!cn.list": {
       "destination": "geosite-geolocation-!cn.mrs",
-      "oid": "5278492fa20df7a945f3d48d7150df2effe5f2ab",
+      "oid": "77e009e33509e50afd4be286bfb6b9d2d5db65d5",
       "output": "geosite-geolocation-!cn.mrs"
     },
     "geosite/geolocation-cn.list": {
       "destination": "geosite-geolocation-cn.mrs",
-      "oid": "544c806c18ced6aa84e8086a81eb99b9d30be33d",
+      "oid": "0fb1f3bb6f8de4198699e6c9b5dfebdda775254c",
       "output": "geosite-geolocation-cn.mrs"
     },
     "geosite/gettyimages.list": {
@@ -6522,12 +6522,12 @@
     },
     "geosite/oisd-big.list": {
       "destination": "geosite-oisd-big.mrs",
-      "oid": "7074a629b67370d14c8a26705cbb0f01ad93fbac",
+      "oid": "2c7944278ff862d657f365f34844a06953fd9a2d",
       "output": "geosite-oisd-big.mrs"
     },
     "geosite/oisd-small.list": {
       "destination": "geosite-oisd-small.mrs",
-      "oid": "7537487f9d86d6a0150a6bd9fd5505ad7745dfae",
+      "oid": "4af4a59c65b1032637ff818946d62497cc4e7ed8",
       "output": "geosite-oisd-small.mrs"
     },
     "geosite/ok.list": {
@@ -6587,7 +6587,7 @@
     },
     "geosite/openai.list": {
       "destination": "geosite-openai.mrs",
-      "oid": "31f6da094356cce1693fff2a1c1ca3d7d51118d8",
+      "oid": "b9a4b84b738ae815bb71cfb6466f7b823d1f2970",
       "output": "geosite-openai.mrs"
     },
     "geosite/opencollective.list": {
@@ -8202,7 +8202,7 @@
     },
     "geosite/tif-full.list": {
       "destination": "geosite-tif-full.mrs",
-      "oid": "b6db4f935b529596b6e99a90f9542410d06eb67f",
+      "oid": "a959ae06c115a890207a27448bed2c9749f07ff0",
       "output": "geosite-tif-full.mrs"
     },
     "geosite/tiktok.list": {
