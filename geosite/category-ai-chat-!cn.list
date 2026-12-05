@@ -24,6 +24,7 @@ full:appsgenaiserver-pa.clients.google.com
 full:appsgenaiserver-pa.clients6.google.com
 full:geminiweb-pa.clients.google.com
 full:geminiweb-pa.clients6.google.com
+full:o207216.ingest.sentry.io
 full:o33249.ingest.sentry.io
 full:openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 full:ppl-ai-file-upload.s3.amazonaws.com
@@ -32,6 +33,7 @@ full:webchannel-alkalimakersuite-pa.clients6.google.com
 full:copilotprodattachments.blob.core.windows.net
 full:http-intake.logs.us5.datadoghq.com
 full:o1158394.ingest.us.sentry.io
+full:o207216.ingest.us.sentry.io
 full:o33249.ingest.us.sentry.io
 full:openaiassets.blob.core.windows.net
 full:openaicomproductionae4b.blob.core.windows.net
@@ -159,6 +161,7 @@ domain:ollama.com
 domain:opal.google
 domain:openai.com
 domain:openai.org
+domain:openaimerge.com
 domain:openart.ai
 domain:openclaw.ai
 domain:opencode.ai
@@ -172,6 +175,7 @@ domain:poe.com
 domain:poecdn.net
 domain:pplx.ai
 domain:qoder.com
+domain:searchgpt.com
 domain:sider.ai
 domain:sora.com
 domain:spicywriter.com

@@ -160,6 +160,7 @@ full:incoming.telemetry.mozilla.org
 full:live.applicationinsights.azure.com
 full:log.strm.yandex.ru
 full:logs.ads.vungle.com
+full:o207216.ingest.sentry.io
 full:o33249.ingest.sentry.io
 full:o4504926511693824.ingest.sentry.io
 full:report.ap.yandex-net.ru
@@ -170,6 +171,7 @@ full:srch-telemeter10.g.smailru.net
 full:stats.dev.telega.info
 full:xapi.ozon.com.by
 full:xapi.ozon.com.kz
+full:o207216.ingest.us.sentry.io
 full:o33249.ingest.us.sentry.io
 domain:2mdn-cn.net
 domain:2mdn.net
