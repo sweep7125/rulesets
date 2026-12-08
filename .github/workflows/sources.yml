@@ -17,7 +17,6 @@ concurrency:
 
 permissions:
   contents: write
-
 env:
   DEBIAN_FRONTEND: noninteractive
   COMMIT_USER_NAME: github-actions[bot]
@@ -25,7 +24,6 @@ env:
 jobs:
   build:
     runs-on: ubuntu-26.04
-
     steps:
       - name: Checkout main helpers and custom data
         uses: actions/checkout@v7
@@ -57,7 +55,6 @@ jobs:
           mkdir -p _inputs
           cat > .ci/helpers.sh <<'SH'
           set -Eeuo pipefail
-
           OPT_PY="${GITHUB_WORKSPACE}/.ci/optimize.py"
 
           dom_xray_preserve() {
@@ -74,7 +71,6 @@ jobs:
           ip_opt() {
             python3 "$OPT_PY" ips "$1" "$2"
           }
-
           ip_opt_geoip() {
             local src="$1"
             local out="$2"
@@ -83,7 +79,6 @@ jobs:
               ip_opt "$src" "$out"
               return
             fi
-
             local tmp status=0
             tmp="$(mktemp)"
             # A single grep pass instead of two, with errors distinguishable
@@ -101,7 +96,6 @@ jobs:
               return "$status"
             fi
           }
-
           get() {
             curl -fsSL --compressed \
               --connect-timeout 10 \
@@ -116,7 +110,6 @@ jobs:
           get_parallel() {
             (( $# % 2 == 0 )) || { echo "get_parallel requires URL/path pairs" >&2; return 2; }
             (( $# > 0 )) || return 0
-
             printf '%s\0' "$@" | xargs -0 -n 2 -P 4 \
               bash -c 'source .ci/helpers.sh; get "$1" "$2"' _
           }
@@ -158,19 +151,17 @@ jobs:
           fetch-depth: 1
           sparse-checkout: data
           filter: blob:none
-
-      - name: Clean output folders in workspace (root geosite/geoip)
+      - name: Clean output folders in workspace (root geosite/geoip/asn)
         run: |
           set -Eeuo pipefail
-          rm -rf geosite geoip
-          mkdir -p geosite geoip
+          rm -rf geosite geoip asn
+          mkdir -p geosite geoip asn
       - name: Build ALL v2fly/domain-list-community lists → flat geosite/
         run: |
           set -Eeuo pipefail
           source .ci/helpers.sh
 
           DATA_DIR="community/data"
-
           [[ -d "$DATA_DIR" ]] || {
             echo "Missing $DATA_DIR"
             exit 1
@@ -184,7 +175,6 @@ jobs:
           for src in "${files[@]}"; do
             base="${src##*/}"
             out="geosite/${base}"
-
             if [[ -n "${seen[$base]:-}" ]]; then
               echo "Name collision after flattening:"
               echo "  ${seen[$base]}"
@@ -198,9 +188,7 @@ jobs:
           # shellcheck disable=SC2016
           printf '%s\0' "${files[@]}" | xargs -0 -n 1 -P 2 \
             bash -c 'source .ci/helpers.sh; dom_xray_preserve "$1" "geosite/${1##*/}"' _
-
           rm -rf community
-
       - name: Download external one-file DOMAIN sources (.src)
         run: |
           set -Eeuo pipefail
@@ -241,7 +229,6 @@ jobs:
             test -s "_inputs/${name}.src"
           done
           test -s _inputs/additional-telegram-domains.yaml
-
       - name: Normalize external DOMAIN sources → XRAY lists in geosite/
         run: |
           set -Eeuo pipefail
@@ -272,7 +259,6 @@ jobs:
           dom_xray_preserve vadim-geosite/data/whitelist geosite/wl
           test -s geosite/wl.list
           rm -rf vadim-geosite
-
           # Mihomo torrent trackers: use the exact upstream source used by legiz-ru.
           dom_from_clean_to_xray_suffix _inputs/torrent-trackers.src geosite/torrent-trackers
           test -s geosite/torrent-trackers.list
@@ -295,7 +281,6 @@ jobs:
           PY
           dom_xray_preserve _inputs/additional-telegram-domains.xray geosite/additional-telegram-domains
           test -s geosite/additional-telegram-domains.list
-
           # OISD
           dom_from_clean_to_xray_suffix _inputs/oisd-big.src                    geosite/oisd-big
           dom_from_clean_to_xray_suffix _inputs/oisd-small.src                  geosite/oisd-small
@@ -329,7 +314,6 @@ jobs:
         run: |
           set -Eeuo pipefail
           source .ci/helpers.sh
-
           [[ -d data/geosite ]] || exit 0
 
           while IFS= read -r -d '' src; do
@@ -343,7 +327,6 @@ jobs:
         run: |
           set -Eeuo pipefail
           source .ci/helpers.sh
-
           SRC_DIR="loyalsoldier-geoip/text"
 
           [[ -d "$SRC_DIR" ]] || {
@@ -359,12 +342,12 @@ jobs:
           done < <(find "$SRC_DIR" -type f -name '*.txt' -print0 | LC_ALL=C sort -z)
 
           rm -rf loyalsoldier-geoip
-
       - name: Download external one-file IP sources (.src)
         run: |
           set -Eeuo pipefail
           source .ci/helpers.sh
           get_parallel \
+            "https://github.com/ipverse/as-ip-blocks/releases/latest/download/as-ip-blocks.tar.gz" "_inputs/as-ip-blocks.tar.gz" \
             "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/main/ipsum.lst" "_inputs/refilter-ips.src" \
             "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/main/community_ips.lst" "_inputs/refilter-community-ips.src" \
             "https://www.spamhaus.org/drop/drop_v4.json" "_inputs/spamhaus-drop-v4.json" \
@@ -373,10 +356,9 @@ jobs:
             "https://raw.githubusercontent.com/v2fly/geoip/release/text/private.txt" "_inputs/v2fly-private.src" \
             "https://raw.githubusercontent.com/legiz-ru/sb-rule-sets/main/discord-voice-ip-list.json" "_inputs/discord-voice.json" \
             "https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/domains/additional-telegram-ips.yaml" "_inputs/additional-telegram-ips.yaml"
-          for name in spamhaus-drop-v4.json davoyan-ru.src davoyan-apple.src v2fly-private.src additional-telegram-ips.yaml discord-voice.json; do
+          for name in as-ip-blocks.tar.gz spamhaus-drop-v4.json davoyan-ru.src davoyan-apple.src v2fly-private.src additional-telegram-ips.yaml discord-voice.json; do
             test -s "_inputs/${name}"
           done
-
       - name: Prepare mandatory Vadim IPv4 components
         shell: bash
         run: |
@@ -407,7 +389,6 @@ jobs:
         run: |
           set -Eeuo pipefail
           source .ci/helpers.sh
-
           ip_opt_geoip _inputs/refilter-ips.src           geoip/refilter
           ip_opt_geoip _inputs/refilter-community-ips.src geoip/refilter-community
           ip_opt_geoip _inputs/davoyan-ru.src geoip/davoyan-ru
@@ -431,7 +412,6 @@ jobs:
           ip_opt_geoip _inputs/wl-ips.src geoip/wl
           test -s geoip/wl.list
           rm -rf vadim-geoip
-
           # Spamhaus DROP is JSON Lines. Extract only IPv4 CIDRs.
           jq -r 'select(.cidr? != null) | .cidr' \
             _inputs/spamhaus-drop-v4.json \
@@ -440,7 +420,6 @@ jobs:
           # Keep geoip/abuse category name; only Spamhaus DROP IPv4 is included.
           ip_opt_geoip _inputs/spamhaus-drop-v4.src geoip/abuse
           test -s geoip/abuse.list
-
       - name: Normalize custom IP sources from data/geoip → geoip/
         run: |
           set -Eeuo pipefail
@@ -454,8 +433,18 @@ jobs:
             mkdir -p "$(dirname "$out")"
             ip_opt_geoip "$src" "$out"
           done < <(find data/geoip -type f -print0 | LC_ALL=C sort -z)
-
-      - name: Commit ONLY geosite/ and geoip/ to sources branch
+      - name: Build ALL ipverse ASN IPv4 lists → asn/
+        run: |
+          set -Eeuo pipefail
+          source .ci/helpers.sh
+          if [[ -x /usr/bin/time ]]; then
+            /usr/bin/time -f 'asn: elapsed=%es peak_rss=%MKiB' \
+              python3 "$OPT_PY" asn _inputs/as-ip-blocks.tar.gz asn
+          else
+            python3 "$OPT_PY" asn _inputs/as-ip-blocks.tar.gz asn
+          fi
+          rm -f _inputs/as-ip-blocks.tar.gz
+      - name: Commit ONLY geosite/, geoip/ and asn/ to sources branch
         run: |
           set -Eeuo pipefail
 
@@ -463,8 +452,7 @@ jobs:
           git config --local user.name  "${COMMIT_USER_NAME}"
           export GIT_INDEX_FILE="$RUNNER_TEMP/sources-publish.index"
           git read-tree --empty
-          git add --sparse -f -- geosite geoip
-
+          git add --sparse -f -- geosite geoip asn
           python3 "$RUNNER_TEMP/publish.py" --branch sources \
             --tree "$(git write-tree)" --expected "$SOURCES_HEAD" \
-            --message "Update sources (geosite + geoip only) $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            --message "Update sources (geosite + geoip + asn) $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
