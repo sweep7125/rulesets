@@ -35,6 +35,7 @@ env:
     discord:geosite/discord.list
     telegram:geosite/telegram.list
     additional-telegram-domains:geosite/additional-telegram-domains.list
+    category-ip-geo-detect:geosite/category-ip-geo-detect.list
   GEOIP_SOURCES: |
     wl:geoip/wl.list
     ru:geoip/davoyan-ru.list
