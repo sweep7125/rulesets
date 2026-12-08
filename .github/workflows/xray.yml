@@ -39,6 +39,7 @@ env:
   GEOIP_SOURCES: |
     wl:geoip/wl.list
     ru:geoip/davoyan-ru.list
+    apple:geoip/davoyan-apple.list
     private:geoip/private.list
     discord-voice:geoip/discord-voice.list
     cloudflare:geoip/cloudflare.list
