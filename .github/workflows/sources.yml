@@ -369,10 +369,11 @@ jobs:
             "https://raw.githubusercontent.com/1andrevich/Re-filter-lists/main/community_ips.lst" "_inputs/refilter-community-ips.src" \
             "https://www.spamhaus.org/drop/drop_v4.json" "_inputs/spamhaus-drop-v4.json" \
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/ips/ru.txt" "_inputs/davoyan-ru.src" \
+            "https://raw.githubusercontent.com/Davoyan/xray-routing/main/ips/apple.txt" "_inputs/davoyan-apple.src" \
             "https://raw.githubusercontent.com/v2fly/geoip/release/text/private.txt" "_inputs/v2fly-private.src" \
             "https://raw.githubusercontent.com/legiz-ru/sb-rule-sets/main/discord-voice-ip-list.json" "_inputs/discord-voice.json" \
             "https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/domains/additional-telegram-ips.yaml" "_inputs/additional-telegram-ips.yaml"
-          for name in spamhaus-drop-v4.json davoyan-ru.src v2fly-private.src additional-telegram-ips.yaml discord-voice.json; do
+          for name in spamhaus-drop-v4.json davoyan-ru.src davoyan-apple.src v2fly-private.src additional-telegram-ips.yaml discord-voice.json; do
             test -s "_inputs/${name}"
           done
 
@@ -410,8 +411,10 @@ jobs:
           ip_opt_geoip _inputs/refilter-ips.src           geoip/refilter
           ip_opt_geoip _inputs/refilter-community-ips.src geoip/refilter-community
           ip_opt_geoip _inputs/davoyan-ru.src geoip/davoyan-ru
+          ip_opt_geoip _inputs/davoyan-apple.src geoip/davoyan-apple
           ip_opt_geoip _inputs/v2fly-private.src geoip/private
           test -s geoip/davoyan-ru.list
+          test -s geoip/davoyan-apple.list
           test -s geoip/private.list
           # Preserve the CIDRs from Mihomo's classical additional Telegram YAML.
           sed -nE 's/^[[:space:]]*-[[:space:]]*IP-CIDR,([^,[:space:]#]+).*/\1/p' \
