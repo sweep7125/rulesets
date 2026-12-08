@@ -305,6 +305,11 @@
       "oid": "1aab3ae0257b5671296372a39b9bdd0f1c3a8625",
       "output": "geoip-cz.mrs"
     },
+    "geoip/davoyan-apple.list": {
+      "destination": "geoip-davoyan-apple.mrs",
+      "oid": "0f7fd53a496416687c80b6ccc0f0038725bb8bd6",
+      "output": "geoip-davoyan-apple.mrs"
+    },
     "geoip/davoyan-ru.list": {
       "destination": "geoip-davoyan-ru.mrs",
       "oid": "3ba232e2f37ae829d764e77e57d07671724e8c48",
