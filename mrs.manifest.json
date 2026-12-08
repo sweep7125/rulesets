@@ -7,7 +7,7 @@
   "entries": {
     "geoip/abuse.list": {
       "destination": "geoip-abuse.mrs",
-      "oid": "e78516ef583a2b144e522de7a4163c1268973564",
+      "oid": "eaa9d800fe256c5ef37827f0239ffa393e6d8e8b",
       "output": "geoip-abuse.mrs"
     },
     "geoip/ad.list": {
@@ -1477,7 +1477,7 @@
     },
     "geosite/abuse-full.list": {
       "destination": "geosite-abuse-full.mrs",
-      "oid": "be33b27c3eb705a01fd9ec19e63881dc8cc8ce78",
+      "oid": "256a99f0569bf1a683e63f4fd97918152fd42dc2",
       "output": "geosite-abuse-full.mrs"
     },
     "geosite/accuweather.list": {
@@ -6522,12 +6522,12 @@
     },
     "geosite/oisd-big.list": {
       "destination": "geosite-oisd-big.mrs",
-      "oid": "dd1d300ee5fa059986c94a2107bb1b50858b59bd",
+      "oid": "3ec6f4c4de3fb17699b3c2fc028157c11497653e",
       "output": "geosite-oisd-big.mrs"
     },
     "geosite/oisd-small.list": {
       "destination": "geosite-oisd-small.mrs",
-      "oid": "1755b8a5bf463eaa4a4dc3c48becc553b31d488e",
+      "oid": "6606b78c3c8b0b8263a3aec6e1359e177dcad4ba",
       "output": "geosite-oisd-small.mrs"
     },
     "geosite/ok.list": {
@@ -8202,7 +8202,7 @@
     },
     "geosite/tif-full.list": {
       "destination": "geosite-tif-full.mrs",
-      "oid": "b8cc273bb102461808f70c41bd9801387c2b1ac2",
+      "oid": "7ad67d2cbf24314dd890839a26b0e2170da76083",
       "output": "geosite-tif-full.mrs"
     },
     "geosite/tiktok.list": {
