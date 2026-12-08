@@ -12,7 +12,6 @@ def read_lines(path: str) -> Iterator[str]:
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
         for ln in f:
             yield ln
-
 def write_text_lines(path: str, items: Iterable[str]) -> None:
     dst = ensure_list_ext(path)
     with open(dst, "w", encoding="utf-8") as f:
@@ -28,7 +27,6 @@ def clean_stream(lines: Iterable[str]) -> Iterator[str]:
         t = t.strip()
         if t:
             yield t
-
 def is_hosts_prefix_token(tok: str) -> bool:
     try:
         ipaddress.ip_address(tok)
@@ -44,7 +42,6 @@ def _idn_to_ascii(t: str) -> str:
         return t.encode("idna").decode("ascii")
     except Exception:
         return t
-
 _INVISIBLE_RE = re.compile(r"[\u200B\u200C\u200D\u2060\ufeff]", re.UNICODE)
 _WS_RE = re.compile(r"\s+", re.UNICODE)
 _LDH_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
@@ -53,7 +50,6 @@ _RANGE_RE = re.compile(r"^\s*([^-\s]+)\s*-\s*([^\s]+)\s*$")
 def _strip_invisible_and_spaces(t: str) -> str:
     t = _INVISIBLE_RE.sub("", t)
     return _WS_RE.sub("", t)
-
 def _is_valid_hostname_ascii(puny: str) -> bool:
     if not puny or len(puny) > 253:
         return False
@@ -64,7 +60,6 @@ def _is_valid_hostname_ascii(puny: str) -> bool:
         if _LDH_LABEL_RE.fullmatch(lbl) is None:
             return False
     return True
-
 def normalize_domain_base(s: str) -> str:
     stripped = s.strip()
     if stripped.isascii() and _WS_RE.search(stripped) is None:
@@ -79,7 +74,6 @@ def normalize_domain_base(s: str) -> str:
     if not _is_valid_hostname_ascii(puny):
         return ""
     return puny
-
 def strip_clean_prefixes(s: str) -> str:
     t = s.strip()
     while True:
@@ -89,7 +83,6 @@ def strip_clean_prefixes(s: str) -> str:
             t = t[1:]; continue
         break
     return t
-
 def _normalize_mihomo_pattern_base(s: str) -> str:
     parts = s.strip().split(".")
     if not parts:
@@ -110,7 +103,6 @@ def _normalize_mihomo_pattern_base(s: str) -> str:
             return ""
         out.append(puny)
     return ".".join(out).strip(".")
-
 def split_leading_marker_mihomo(s: str) -> Tuple[str, str]:
     if s.startswith("+."):
         return ("suffix", _normalize_mihomo_pattern_base(s[2:]))
@@ -119,13 +111,11 @@ def split_leading_marker_mihomo(s: str) -> Tuple[str, str]:
     if s.startswith("."):
         return ("suffix", _normalize_mihomo_pattern_base(s[1:]))
     return ("exact", _normalize_mihomo_pattern_base(s))
-
 @dataclass(slots=True)
 class _TrieNode:
     children: Dict[str, "_TrieNode"] = field(default_factory=dict)
     suffix: bool = False
     full: bool = False
-
 def _trie_insert(root: _TrieNode, base: str, flag: str) -> None:
     node = root
     for lab in reversed(base.split(".")):
@@ -146,7 +136,6 @@ def _trie_insert(root: _TrieNode, base: str, flag: str) -> None:
         node.children.clear()
     elif flag == "full":
         node.full = True
-
 def _trie_collect(node: _TrieNode, path_rev: List[str], out_suffix: Set[str], out_full: Set[str]) -> None:
     if (node.suffix or node.full) and path_rev:
         base = ".".join(reversed(path_rev))
@@ -158,7 +147,6 @@ def _trie_collect(node: _TrieNode, path_rev: List[str], out_suffix: Set[str], ou
         path_rev.append(lab)
         _trie_collect(ch, path_rev, out_suffix, out_full)
         path_rev.pop()
-
 def optimize_suffix_full(entries: Iterable[Tuple[str, str]]) -> Tuple[Set[str], Set[str]]:
     root = _TrieNode()
     for t, b in entries:
@@ -169,7 +157,6 @@ def optimize_suffix_full(entries: Iterable[Tuple[str, str]]) -> Tuple[Set[str], 
     S: Set[str] = set()
     _trie_collect(root, [], S, E)
     return S, E
-
 def dedup_other_rules(other_rules: Iterable[Tuple[str, str]]) -> Tuple[List[str], List[str]]:
     kw: List[str] = []; rx: List[str] = []
     seen_kw: Set[str] = set(); seen_rx: Set[str] = set()
@@ -181,7 +168,6 @@ def dedup_other_rules(other_rules: Iterable[Tuple[str, str]]) -> Tuple[List[str]
             if val not in seen_rx:
                 seen_rx.add(val); rx.append(val)
     return kw, rx
-
 
 def _parse_safe_regexp(pattern: str):
     if len(pattern) > 1000:
@@ -199,7 +185,6 @@ def _regexp_required_literals(pattern: str) -> Set[str]:
         return set()
     if parsed.state.flags & re.IGNORECASE:
         return set()
-
     def collect(tokens: Iterable[Tuple[object, object]]) -> Set[str]:
         required: Set[str] = set()
         literal_run: List[str] = []
@@ -208,7 +193,6 @@ def _regexp_required_literals(pattern: str) -> Set[str]:
             if literal_run:
                 required.add("".join(literal_run))
                 literal_run.clear()
-
         for operation, value in tokens:
             if operation == re_parser.LITERAL:
                 literal_run.append(chr(value))
@@ -236,12 +220,10 @@ def _regexp_required_literals(pattern: str) -> Set[str]:
                     )
         flush()
         return required
-
     try:
         return collect(parsed.data)
     except RecursionError:
         return set()
-
 
 def _regexp_fixed_suffix(pattern: str) -> str:
     """Find a literal end-anchored tail shared by every match."""
@@ -260,7 +242,6 @@ def _regexp_fixed_suffix(pattern: str) -> str:
         suffix.append(chr(value))
     return "".join(reversed(suffix))
 
-
 def _compile_safe_regexp(pattern: str) -> re.Pattern[str] | None:
     """Avoid Python backtracking on regexps that Go's RE2 can handle safely."""
     parsed = _parse_safe_regexp(pattern)
@@ -268,7 +249,6 @@ def _compile_safe_regexp(pattern: str) -> re.Pattern[str] | None:
         return None
 
     repeat_count = 0
-
     def safe(tokens: Iterable[Tuple[object, object]], repeated: bool = False) -> bool:
         nonlocal repeat_count
         for operation, value in tokens:
@@ -292,7 +272,6 @@ def _compile_safe_regexp(pattern: str) -> re.Pattern[str] | None:
             ):
                 return False
         return True
-
     try:
         is_safe = safe(parsed.data)
     except RecursionError:
@@ -303,7 +282,6 @@ def _compile_safe_regexp(pattern: str) -> re.Pattern[str] | None:
         return re.compile(pattern, re.ASCII)
     except (re.error, RecursionError):
         return None
-
 
 def _regexp_context_free(tokens: Iterable[Tuple[object, object]]) -> bool:
     """A match remains valid when surrounded by more hostname characters."""
@@ -327,7 +305,6 @@ def _regexp_context_free(tokens: Iterable[Tuple[object, object]]) -> bool:
             return False
     return True
 
-
 def _regexp_simple_rule(pattern: str) -> Tuple[str, str] | None:
     """Recognize regexps equivalent to a keyword, full domain, or suffix."""
     parsed = _parse_safe_regexp(pattern)
@@ -335,7 +312,6 @@ def _regexp_simple_rule(pattern: str) -> Tuple[str, str] | None:
         return None
     if parsed.state.flags & re.IGNORECASE:
         return None
-
     def literals(tokens: Iterable[Tuple[object, object]]) -> str | None:
         chars: List[str] = []
         for operation, value in tokens:
@@ -343,7 +319,6 @@ def _regexp_simple_rule(pattern: str) -> Tuple[str, str] | None:
                 return None
             chars.append(chr(value))
         return "".join(chars) if chars else None
-
     tokens = parsed.data
     plain = literals(tokens)
     if plain:
@@ -378,7 +353,6 @@ def _regexp_simple_rule(pattern: str) -> Tuple[str, str] | None:
             return "suffix", suffix
     return None
 
-
 def _regexp_finite_domains(pattern: str, limit: int = 256) -> Set[str] | None:
     """Enumerate small, end-anchored literal languages shared by Python re and RE2."""
     parsed = _parse_safe_regexp(pattern)
@@ -389,13 +363,11 @@ def _regexp_finite_domains(pattern: str, limit: int = 256) -> Set[str] | None:
     tokens = parsed.data
     if len(tokens) < 3 or tokens[0] != (re_parser.AT, re_parser.AT_BEGINNING) or tokens[-1] != (re_parser.AT, re_parser.AT_END):
         return None
-
     def combine(left: Set[str], right: Set[str]) -> Set[str] | None:
         if len(left) * len(right) > limit:
             return None
         combined = {a + b for a in left for b in right}
         return combined if len(combined) <= limit else None
-
     def expand(parts: Iterable[Tuple[object, object]]) -> Set[str] | None:
         values = {""}
         for operation, value in parts:
@@ -445,7 +417,6 @@ def _regexp_finite_domains(pattern: str, limit: int = 256) -> Set[str] | None:
             if values is None:
                 return None
         return values
-
     try:
         domains = expand(tokens[1:-1])
     except RecursionError:
@@ -453,7 +424,6 @@ def _regexp_finite_domains(pattern: str, limit: int = 256) -> Set[str] | None:
     if not domains or any(value != normalize_domain_base(value) for value in domains):
         return None
     return domains
-
 
 def optimize_xray_coverage(
     suffixes: Set[str], fulls: Set[str], other_rules: Iterable[Tuple[str, str]]
@@ -471,10 +441,8 @@ def optimize_xray_coverage(
     for keyword in sorted({value.lower() for value in keywords}, key=lambda value: (len(value), value)):
         if not any(cover in keyword for cover in kept_keywords):
             kept_keywords.append(keyword)
-
     def suffix_covers(name: str) -> bool:
         return any(name == suffix or name.endswith("." + suffix) for suffix in suffixes)
-
     candidates = []
     for pattern in regexps:
         simple = _regexp_simple_rule(pattern)
@@ -495,7 +463,6 @@ def optimize_xray_coverage(
         if any(fixed_suffix.endswith("." + suffix) for suffix in suffixes):
             continue
         candidates.append((pattern, simple, required, fixed_suffix, finite_domains))
-
     def candidate_key(item):
         pattern, simple, _, _, finite_domains = item
         if finite_domains:
@@ -512,7 +479,6 @@ def optimize_xray_coverage(
             len(simple[1]) if simple else 0,
             pattern,
         )
-
     candidates.sort(key=candidate_key)
     kept_regexps = []
     kept_compiled_regexps: List[re.Pattern[str]] = []
@@ -552,7 +518,6 @@ def optimize_xray_coverage(
                 regex_keywords.append(simple[1])
             elif simple[0] == "suffix":
                 regex_suffixes.append(simple[1])
-
     redundant_literal_regexps = {
         pattern for pattern in kept_regexps
         if (simple := _regexp_simple_rule(pattern)) and simple[0] == "keyword"
@@ -565,7 +530,6 @@ def optimize_xray_coverage(
         kept_regexps = [
             pattern for pattern in kept_regexps if pattern not in redundant_literal_regexps
         ]
-
     kept_keywords = [
         value for value in kept_keywords
         if not any(cover in value for cover in regex_keywords)
@@ -585,7 +549,6 @@ def optimize_xray_coverage(
     remaining = [("keyword", value) for value in kept_keywords]
     remaining.extend(("regexp", value) for value in kept_regexps)
     return suffixes, fulls, remaining
-
 def build_xray_output(suffixes: Set[str], fulls: Set[str], other_rules: Iterable[Tuple[str, str]]) -> Iterator[str]:
     kw_list, rx_list = dedup_other_rules(other_rules)
     # Sorting one category at a time avoids a global (kind, domain) list
@@ -599,10 +562,8 @@ def build_xray_output(suffixes: Set[str], fulls: Set[str], other_rules: Iterable
         for value in sorted(values, key=lambda item: (label_count(item), item)):
             yield f"{kind}:{value}"
 
-
 _INCLUDE_NAME_RE = re.compile(r"[a-z0-9!-]+(?:\.list)?", re.ASCII)
 _ATTRIBUTE_RE = re.compile(r"[a-z0-9!]+", re.ASCII)
-
 
 def _include_spec(text: str) -> Tuple[str, Set[str], Set[str]]:
     parts = text.lower().split()
@@ -621,7 +582,6 @@ def _include_spec(text: str) -> Tuple[str, Set[str], Set[str]]:
             raise ValueError(f"invalid include attribute: {token!r}")
         target.add(attr)
     return parts[0], required, excluded
-
 
 def _iter_xray_attributed(
     path: str, active: Set[str], root: str
@@ -654,7 +614,6 @@ def _iter_xray_attributed(
     finally:
         active.remove(abspath)
 
-
 def iter_xray_file_recursive(path: str, visited: Set[str]) -> Iterator[Tuple[str, str]]:
     root = os.path.dirname(os.path.realpath(path))
     for line, _ in _iter_xray_attributed(path, visited, root):
@@ -670,7 +629,6 @@ def iter_xray_file_recursive(path: str, visited: Set[str]) -> Iterator[Tuple[str
             if base:
                 yield ("full" if kind == "full" else "suffix"), base
 
-
 def domains_from_hosts(cleaned: Iterable[str], target: str) -> Iterator[str]:
     def entries() -> Iterator[Tuple[str, str]]:
         kind = "suffix" if target == "suffix" else "full"
@@ -683,7 +641,6 @@ def domains_from_hosts(cleaned: Iterable[str], target: str) -> Iterator[str]:
                         yield kind, base
     S, E = optimize_suffix_full(entries())
     return build_xray_output(S, E, [])
-
 def domains_from_clean(cleaned: Iterable[str], target: str) -> Iterator[str]:
     def entries() -> Iterator[Tuple[str, str]]:
         kind = "suffix" if target == "suffix" else "full"
@@ -693,7 +650,6 @@ def domains_from_clean(cleaned: Iterable[str], target: str) -> Iterator[str]:
                 yield kind, base
     S, E = optimize_suffix_full(entries())
     return build_xray_output(S, E, [])
-
 def domains_from_mihomo(cleaned: Iterable[str]) -> Iterator[str]:
     def entries() -> Iterator[Tuple[str, str]]:
         for t in cleaned:
@@ -704,7 +660,6 @@ def domains_from_mihomo(cleaned: Iterable[str]) -> Iterator[str]:
                 yield ("suffix" if kind == "suffix" else "full"), base
     S, E = optimize_suffix_full(entries())
     return build_xray_output(S, E, [])
-
 
 def domains_from_xray(path: str, optimize_for_xray: bool = False) -> Iterator[str]:
     other_rules: List[Tuple[str, str]] = []
@@ -718,14 +673,12 @@ def domains_from_xray(path: str, optimize_for_xray: bool = False) -> Iterator[st
     if optimize_for_xray:
         S, E, other_rules = optimize_xray_coverage(S, E, other_rules)
     return build_xray_output(S, E, other_rules)
-
 class _IPTrieNode:
     __slots__ = ("z", "o", "covered")
     def __init__(self):
         self.z: _IPTrieNode | None = None
         self.o: _IPTrieNode | None = None
         self.covered: bool = False
-
 def _insert_network(root: _IPTrieNode, net: ipaddress._BaseNetwork) -> None:
     node = root
     if node.covered:
@@ -748,7 +701,6 @@ def _insert_network(root: _IPTrieNode, net: ipaddress._BaseNetwork) -> None:
     node.covered = True
     node.z = None
     node.o = None
-
 def _compress_collect(node: _IPTrieNode, prefix_int: int, depth: int, acc: List[Tuple[int, int]]) -> bool:
     if node is None:
         return False
@@ -766,7 +718,6 @@ def _compress_collect(node: _IPTrieNode, prefix_int: int, depth: int, acc: List[
         node.o = None
         return True
     return False
-
 def _trie_aggregate(networks: Iterable[ipaddress._BaseNetwork]) -> List[ipaddress._BaseNetwork]:
     v4_root = _IPTrieNode()
     v6_root = _IPTrieNode()
@@ -777,7 +728,6 @@ def _trie_aggregate(networks: Iterable[ipaddress._BaseNetwork]) -> List[ipaddres
             _insert_network(v6_root, n)
     out: List[ipaddress._BaseNetwork] = []
     tmp: List[Tuple[int, int]] = []
-
     tmp.clear()
     _compress_collect(v4_root, 0, 0, tmp)
     for pfx_int, plen in tmp:
@@ -790,7 +740,6 @@ def _trie_aggregate(networks: Iterable[ipaddress._BaseNetwork]) -> List[ipaddres
 
     out.sort(key=lambda n: (n.version, n.prefixlen, int(n.network_address)))
     return out
-
 def _parse_ip_line_to_networks(t: str) -> List[ipaddress._BaseNetwork]:
     m = _RANGE_RE.match(t)
     if m:
@@ -808,7 +757,6 @@ def _parse_ip_line_to_networks(t: str) -> List[ipaddress._BaseNetwork]:
         return [ipaddress.ip_network(t, strict=False)]
     except ValueError:
         return []
-
 def parse_ips_to_cidrs(path: str) -> List[ipaddress._BaseNetwork]:
     def networks() -> Iterator[ipaddress._BaseNetwork]:
         for raw in clean_stream(read_lines(path)):
@@ -816,7 +764,6 @@ def parse_ips_to_cidrs(path: str) -> List[ipaddress._BaseNetwork]:
     # The prefix trie already handles identical/covered networks: a separate
     # seen set plus a list of all input networks only increase peak memory.
     return _trie_aggregate(networks())
-
 def cmd_domains(src: str, dst: str, input_type: str, target: str) -> None:
     if input_type in ("mihomo", "xray"):
         allowed = ("preserve",) if input_type == "mihomo" else ("preserve", "xray-optimized")
@@ -834,11 +781,81 @@ def cmd_domains(src: str, dst: str, input_type: str, target: str) -> None:
             write_text_lines(dst, domains_from_clean(cleaned, target)); return
         write_text_lines(dst, domains_from_hosts(cleaned, target)); return
     print("unknown input type", file=sys.stderr); sys.exit(2)
-
 def cmd_ips(src: str, dst: str) -> None:
     nets = parse_ips_to_cidrs(src)
     items = [f"{n.network_address}/{n.prefixlen}" for n in nets]
     write_text_lines(dst, items)
+
+def cmd_asn(src: str, dst: str, min_asns: int) -> None:
+    # Import archive-specific modules only for this mode.
+    import gzip
+    import json
+    import tarfile
+
+    if min_asns < 1:
+        raise ValueError("--min-asns must be positive")
+    os.makedirs(dst, exist_ok=True)
+    with os.scandir(dst) as entries:
+        if next(entries, None) is not None:
+            raise ValueError(f"ASN output directory must be empty: {dst}")
+
+    seen: Set[int] = set()
+    buckets: Set[int] = set()
+    written = before = after = 0
+    # Iterate in archive order; GzipFile reads in bounded chunks.
+    # Python 3.13+ also avoids caching TarInfo objects.
+    options = {"stream": True} if sys.version_info >= (3, 13) else {}
+    with gzip.open(src, "rb") as compressed, \
+            tarfile.open(fileobj=compressed, mode="r:", **options) as archive:
+        for member in archive:
+            if not member.isfile() or member.name.rsplit("/", 1)[-1] != "aggregated.json":
+                continue
+            entry = archive.extractfile(member)
+            if entry is None:
+                raise ValueError(f"Cannot read ASN member: {member.name}")
+            with entry:
+                data = json.load(entry)
+
+            asn = data["asn"]
+            if type(asn) is not int or not 1 <= asn <= 4294967295:
+                raise ValueError(f"Invalid ASN in {member.name}: {asn!r}")
+            if asn in seen:
+                raise ValueError(f"Duplicate ASN: AS{asn}")
+            seen.add(asn)
+
+            prefixes = data["prefixes"]["ipv4"]
+            if not isinstance(prefixes, list):
+                raise ValueError(f"Invalid IPv4 list for AS{asn}")
+            if not prefixes:
+                continue
+
+            def networks() -> Iterator[ipaddress.IPv4Network]:
+                for prefix in prefixes:
+                    if not isinstance(prefix, str) or "/" not in prefix:
+                        raise ValueError(f"Invalid IPv4 CIDR for AS{asn}: {prefix!r}")
+                    yield ipaddress.IPv4Network(prefix, strict=True)
+
+            optimized = _trie_aggregate(networks())
+            # Bound the number of files per directory to 1000.
+            bucket = asn // 1000
+            directory = os.path.join(dst, str(bucket))
+            if bucket not in buckets:
+                os.makedirs(directory, exist_ok=True)
+                buckets.add(bucket)
+            write_text_lines(os.path.join(directory, f"as{asn}"), (str(net) for net in optimized))
+            written += 1
+            before += len(prefixes)
+            after += len(optimized)
+
+        # tarfile stops at the tar end marker, before gzip necessarily checks
+        # its trailer. Drain the remaining bytes to validate CRC and size.
+        while compressed.read(1024 * 1024):
+            pass
+
+    if written < min_asns:
+        raise ValueError(f"Incomplete ASN dataset: {written} IPv4 lists; expected at least {min_asns}")
+    print(f"ASN: {len(seen)} processed; {written} IPv4 lists; "
+          f"{len(seen) - written} without IPv4; {before} -> {after} CIDRs")
 
 def main() -> None:
     p = argparse.ArgumentParser(prog="tool", description="Domain/IP list optimizer and converter (XRAY output)")
@@ -858,11 +875,15 @@ def main() -> None:
     p_ip.add_argument("src", help="Input file")
     p_ip.add_argument("dst", help="Output .list path")
     p_ip.set_defaults(func=lambda a: cmd_ips(a.src, a.dst))
+    p_asn = sub.add_parser("asn", help="Process ipverse tar.gz; output: grouped per-AS IPv4 CIDR lists")
+    p_asn.add_argument("src", help="Input archive")
+    p_asn.add_argument("dst", help="Empty output directory")
+    p_asn.add_argument("--min-asns", type=int, default=10000, help="Minimum number of nonempty IPv4 lists")
+    p_asn.set_defaults(func=lambda a: cmd_asn(a.src, a.dst, a.min_asns))
     args = p.parse_args()
     if args.mode == "ips":
         cmd_ips(args.src, args.dst)
     else:
         args.func(args)
-
 if __name__ == "__main__":
     main()
