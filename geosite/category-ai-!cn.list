@@ -18,8 +18,13 @@ full:openaicom.imgix.net
 full:pplx-res.cloudinary.com
 full:production-openaicom-storage.azureedge.net
 full:servd-anthropic-website.b-cdn.net
+full:aicode.clients.google.com
+full:aicode.clients6.google.com
+full:alkalicore-pa.clients.google.com
 full:alkalicore-pa.clients6.google.com
+full:alkalimakersuite-pa.clients.google.com
 full:alkalimakersuite-pa.clients6.google.com
+full:antigravity.static.usercontent.goog
 full:appsgenaiserver-pa.clients.google.com
 full:appsgenaiserver-pa.clients6.google.com
 full:geminiweb-pa.clients.google.com
@@ -29,6 +34,7 @@ full:o33249.ingest.sentry.io
 full:openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 full:ppl-ai-file-upload.s3.amazonaws.com
 full:production-copilot-host-westus.webpubsub.azure.com
+full:webchannel-alkalimakersuite-pa.clients.google.com
 full:webchannel-alkalimakersuite-pa.clients6.google.com
 full:copilotprodattachments.blob.core.windows.net
 full:http-intake.logs.us5.datadoghq.com
@@ -176,6 +182,7 @@ domain:poecdn.net
 domain:pplx.ai
 domain:qoder.com
 domain:qwen.ai
+domain:qwen.com
 domain:qwenlm.ai
 domain:searchgpt.com
 domain:sider.ai
@@ -201,6 +208,7 @@ domain:aida.googleapis.com
 domain:aidemos.meta.com
 domain:aisandbox-pa.googleapis.com
 domain:aistudio.google.com
+domain:antigravity.google.com
 domain:bard.google.com
 domain:chatgpt.livekit.cloud
 domain:copilot.cloud.microsoft

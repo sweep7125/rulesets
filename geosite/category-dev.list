@@ -231,6 +231,7 @@ domain:framerusercontent.com
 domain:freebsd.org
 domain:freebuff.com
 domain:frescolib.org
+domain:fsdn.com
 domain:fury.blog
 domain:fury.co
 domain:fury.dev
@@ -522,11 +523,14 @@ domain:sentry.dev
 domain:sentry.io
 domain:serverfault.com
 domain:servicetalk.io
+domain:sf.net
 domain:shellcheck.net
 domain:shields.io
 domain:snap-telemetry.io
 domain:snapcraft.io
 domain:snapstore.io
+domain:sourceforge.com
+domain:sourceforge.net
 domain:sourcegraph.com
 domain:sourcehut.org
 domain:sqlite.org

@@ -7,12 +7,18 @@ full:cloudcode-pa.googleapis.com
 full:daily-cloudcode-pa.googleapis.com
 full:notebooklm-pa.googleapis.com
 full:notebooklm.googleapis.com
+full:aicode.clients.google.com
+full:aicode.clients6.google.com
+full:alkalicore-pa.clients.google.com
 full:alkalicore-pa.clients6.google.com
+full:alkalimakersuite-pa.clients.google.com
 full:alkalimakersuite-pa.clients6.google.com
+full:antigravity.static.usercontent.goog
 full:appsgenaiserver-pa.clients.google.com
 full:appsgenaiserver-pa.clients6.google.com
 full:geminiweb-pa.clients.google.com
 full:geminiweb-pa.clients6.google.com
+full:webchannel-alkalimakersuite-pa.clients.google.com
 full:webchannel-alkalimakersuite-pa.clients6.google.com
 domain:ai.studio
 domain:antigravity-unleash.goog
@@ -32,6 +38,7 @@ domain:aicode.googleapis.com
 domain:aida.googleapis.com
 domain:aisandbox-pa.googleapis.com
 domain:aistudio.google.com
+domain:antigravity.google.com
 domain:bard.google.com
 domain:flow.google.com
 domain:geller-pa.googleapis.com
