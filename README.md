@@ -24,7 +24,7 @@
 - [`.ci/optimize.py`](.ci/optimize.py) — нормализация доменов, рекурсивные `include:` с атрибутами, удаление доказуемых перекрытий и агрегация CIDR.
 - [`.ci/build_apps.py`](.ci/build_apps.py) — извлечение Android-пакетов, сортировка и удаление повторов без изменения регистра.
 - [`.ci/publish.py`](.ci/publish.py) — атомарная публикация дерева и ограничение истории выходных веток.
-- [`data/`](data/README.md) — точка расширения локальными доменными и IP-списками. Сейчас локальных переопределений нет.
+- [`data/`](data/README.md) — точка расширения локальными доменными и IP-списками. Сейчас там только `torrent-extra`, переопределений нет.
 
 ## Откуда берутся списки
 
@@ -41,20 +41,21 @@
 | [vahellame/russia-whitelist-geoip](https://github.com/vahellame/russia-whitelist-geoip) | IPv4 `wl`: объединение `vk`, `yandex`, `other` |
 | [OISD](https://github.com/sjhgvr/oisd), [HaGeZi TIF](https://github.com/hagezi/dns-blocklists) | `oisd-big`, `oisd-small`, `tif-full`; их объединение `abuse-full` = OISD Big + TIF Full |
 | [Spamhaus DROP](https://www.spamhaus.org/drop/) | IPv4-категория `geoip/abuse.list` |
+| [newTrackon](https://newtrackon.com) `api/live`, [ngosang/trackerslist](https://github.com/ngosang/trackerslist) `trackers_all.txt` | Хосты живых публичных трекеров для `torrent-trackers` |
 | [v2fly/geoip](https://github.com/v2fly/geoip), ветка `release` | `geoip/private.list` с IPv4 и IPv6 |
 | [legiz-ru/mihomo-rule-sets](https://github.com/legiz-ru/mihomo-rule-sets) | Android-пакеты RU-приложений и торрент-клиентов для `apps.txt` |
 
-Локальные файлы `data/geosite/` и `data/geoip/` применяются после внешних источников: **совпавшее имя заменяет категорию, а не дополняет её**. Сейчас собственных списков нет; `nexusmods` полностью берётся из v2fly. Категории с одинаковым содержимым, но разными upstream-именами сохраняются для совместимости.
+Локальные файлы `data/geosite/` и `data/geoip/` применяются после внешних источников: **совпавшее имя заменяет категорию, а не дополняет её**. Собственный список сейчас один — `torrent-extra`; `nexusmods` полностью берётся из v2fly. Категории с одинаковым содержимым, но разными upstream-именами сохраняются для совместимости.
 
 ### Состав DAT
 
 | Набор | `geosite.dat` | `geoip.dat` |
 |---|---|---|
 | Клиентский `xray-rulesets` | `wl`, `category-ru`, `banned`, `private`, `youtube` | `wl`, `ru`, `private` |
-| Серверный `server` | `oisd-big`, `tif-full` | `abuse` |
+| Серверный `server` | `oisd-big`, `tif-full`, `torrent-trackers` | `abuse` |
 | Роутерный `xray-router-rulesets` | `refilter`, `refilter-community`, `ai`, `porn`, `russia-inside`, `telegram` | пока не собирается |
 
-Клиентские `category-ru`, `banned`, `ru` берутся из соответствующих `davoyan-*` списков, а `youtube` — из категории v2fly. В роутерном наборе `ai` = `category-ai-!cn`, `porn` = `category-porn`, `telegram` — категория v2fly; остальные имена совпадают с `sources`. Объединённый `abuse-full` остаётся текстовой категорией и доступен конвертерам, но в серверный DAT не включается: OISD и TIF там разделены.
+Клиентские `category-ru`, `banned`, `ru` берутся из соответствующих `davoyan-*` списков, а `youtube` — из категории v2fly. В роутерном наборе `ai` = `category-ai-!cn`, `porn` = `category-porn`, `telegram` — категория v2fly; остальные имена совпадают с `sources`. Объединённый `abuse-full` остаётся текстовой категорией и доступен конвертерам, но в серверный DAT не включается: OISD и TIF там разделены. `torrent-trackers` (клиентский, серверный DAT и MRS) = v2fly `category-public-tracker` + `torrent-extra` + хосты newTrackon/ngosang (без IP).
 
 ## Почему преобразования разделены
 

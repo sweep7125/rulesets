@@ -217,7 +217,9 @@ jobs:
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/domains/banned.txt" "_inputs/davoyan-banned.src"
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/domains/category-ru.txt" "_inputs/davoyan-category-ru.src"
             # Additional Mihomo sources, kept separate from existing categories.
-            "https://raw.githubusercontent.com/sakib-m/Pi-hole-Torrent-Blocklist/main/all-torrent-trackers.txt" "_inputs/torrent-trackers.src"
+            # torrent-trackers: live public tracker announce URLs.
+            "https://newtrackon.com/api/live" "_inputs/newtrackon-live.src"
+            "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt" "_inputs/ngosang-trackers.src"
             "https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/domains/additional-telegram-domains.yaml" "_inputs/additional-telegram-domains.yaml"
             # OISD and TIF (shared by standalone and combined outputs)
             "https://raw.githubusercontent.com/sjhgvr/oisd/main/domainswild2_big.txt" "_inputs/oisd-big.src"
@@ -225,7 +227,7 @@ jobs:
             "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif-onlydomains.txt" "_inputs/tif-full.src"
           )
           get_parallel "${downloads[@]}"
-          for name in oisd-big tif-full davoyan-banned davoyan-category-ru torrent-trackers; do
+          for name in oisd-big tif-full davoyan-banned davoyan-category-ru newtrackon-live ngosang-trackers; do
             test -s "_inputs/${name}.src"
           done
           test -s _inputs/additional-telegram-domains.yaml
@@ -259,9 +261,6 @@ jobs:
           dom_xray_preserve vadim-geosite/data/whitelist geosite/wl
           test -s geosite/wl.list
           rm -rf vadim-geosite
-          # Mihomo torrent trackers: use the exact upstream source used by legiz-ru.
-          dom_from_clean_to_xray_suffix _inputs/torrent-trackers.src geosite/torrent-trackers
-          test -s geosite/torrent-trackers.list
           # Additional Telegram classical rules must retain exact/suffix/keyword types.
           python3 - <<'PY'
           from pathlib import Path
@@ -323,6 +322,37 @@ jobs:
             mkdir -p "$(dirname "$out")"
             dom_from_clean_to_xray_suffix "$src" "$out"
           done < <(find data/geosite -type f -print0 | LC_ALL=C sort -z)
+      - name: Build torrent-trackers category → geosite/torrent-trackers
+        run: |
+          set -Eeuo pipefail
+          source .ci/helpers.sh
+          # Announce URLs → exact hosts; bare IPs are not domain rules.
+          python3 - _inputs/newtrackon-live.src _inputs/ngosang-trackers.src \
+            > _inputs/torrent-live.src <<'PY'
+          import ipaddress, sys
+          from urllib.parse import urlsplit
+          for path in sys.argv[1:]:
+              for line in open(path, encoding='utf-8'):
+                  url = line.strip()
+                  if not url or url.startswith('#'):
+                      continue
+                  host = urlsplit(url).hostname
+                  if not host:
+                      raise SystemExit(f'{path}: bad tracker URL: {url!r}')
+                  try:
+                      ipaddress.ip_address(host)
+                  except ValueError:
+                      print(host)
+          PY
+          test -s _inputs/torrent-live.src
+          python3 "$OPT_PY" domains _inputs/torrent-live.src _inputs/torrent-live \
+            --input-type clean --target exact
+          test -s geosite/category-public-tracker.list
+          test -s geosite/torrent-extra.list
+          cat geosite/category-public-tracker.list geosite/torrent-extra.list \
+            _inputs/torrent-live.list > _inputs/torrent-trackers.xray
+          dom_xray_preserve _inputs/torrent-trackers.xray geosite/torrent-trackers
+          test -s geosite/torrent-trackers.list
       - name: Build ALL Loyalsoldier geoip text lists → geoip/
         run: |
           set -Eeuo pipefail

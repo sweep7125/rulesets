@@ -63,7 +63,7 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          # Inspect only the two selected domain blobs and the abuse IP blob.
+          # Inspect only the selected domain blobs and the abuse IP blob.
           git fetch --no-tags --depth=1 --filter=blob:none origin \
             '+refs/heads/sources:refs/remotes/origin/sources'
 
@@ -73,7 +73,7 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          for category in oisd-big tif-full; do
+          for category in oisd-big tif-full torrent-trackers; do
             git rev-parse --verify -q "origin/sources:geosite/${category}.list" >/dev/null || {
               echo "Missing geosite/${category}.list" >&2
               exit 1
@@ -81,6 +81,7 @@ jobs:
           done
           oisd_blob="$(git rev-parse origin/sources:geosite/oisd-big.list)"
           tif_full_blob="$(git rev-parse origin/sources:geosite/tif-full.list)"
+          torrent_blob="$(git rev-parse origin/sources:geosite/torrent-trackers.list)"
           git rev-parse --verify -q origin/sources:geoip/abuse.list >/dev/null || {
             echo 'Missing geoip/abuse.list' >&2
             exit 1
@@ -102,10 +103,10 @@ jobs:
           workflow_sha="$(git rev-parse HEAD:.github/workflows/server.yml)"
 
           empty_blob="$(git hash-object --stdin </dev/null)"
-          for oid in "$oisd_blob" "$tif_full_blob" "$ip_blob"; do
+          for oid in "$oisd_blob" "$tif_full_blob" "$torrent_blob" "$ip_blob"; do
             [[ "$oid" != "$empty_blob" ]] || { echo 'Required source is empty' >&2; exit 1; }
           done
-          geosite_hash="$(printf '%s\n' "$oisd_blob" "$tif_full_blob" \
+          geosite_hash="$(printf '%s\n' "$oisd_blob" "$tif_full_blob" "$torrent_blob" \
             "$optimizer_blob" "$dlc_sha" "$workflow_sha" | sha256sum | cut -d ' ' -f 1)"
           geoip_hash="$(printf '%s\n' "$ip_blob" "$optimizer_blob" "$geoip_sha" "$workflow_sha" \
             | sha256sum | cut -d ' ' -f 1)"
@@ -171,7 +172,8 @@ jobs:
           git show origin/sources:geosite/oisd-big.list > /tmp/server-inputs/geosite/oisd-big
           # Preserve the tif-full category name in geosite.dat.
           git show origin/sources:geosite/tif-full.list > /tmp/server-inputs/geosite/tif-full
-          for category in oisd-big tif-full; do
+          git show origin/sources:geosite/torrent-trackers.list > /tmp/server-inputs/geosite/torrent-trackers
+          for category in oisd-big tif-full torrent-trackers; do
             test -s "/tmp/server-inputs/geosite/${category}"
           done
 
@@ -190,7 +192,7 @@ jobs:
           test -s /tmp/server-inputs/optimize.py
 
           # Process one category at a time to limit peak memory usage.
-          for category in oisd-big tif-full; do
+          for category in oisd-big tif-full torrent-trackers; do
             src="/tmp/server-inputs/geosite/${category}"
             dst="/tmp/server-inputs/geosite/${category}.xray"
 
@@ -252,9 +254,9 @@ jobs:
           set -Eeuo pipefail
 
           # No binary protobuf patching: OISD-BIG remains hyphenated.
-          # Only the two selected files are passed to the DLC builder.
+          # Only the selected files are passed to the DLC builder.
           mkdir -p dlc/data
-          for category in oisd-big tif-full; do
+          for category in oisd-big tif-full torrent-trackers; do
             cp "/tmp/server-inputs/geosite/${category}" "dlc/data/${category}"
           done
           (
