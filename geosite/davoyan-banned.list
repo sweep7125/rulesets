@@ -2071,6 +2071,7 @@ domain:ooni.org
 domain:opal.google
 domain:openai.com
 domain:openai.org
+domain:openaifoundation.org
 domain:openaimerge.com
 domain:openamt.com
 domain:openart.ai
@@ -2673,6 +2674,7 @@ domain:t-invariant.org
 domain:t.co
 domain:t.me
 domain:t3.chat
+domain:tabbit.ai
 domain:tableau.com
 domain:tailscale.com
 domain:talkai.info
