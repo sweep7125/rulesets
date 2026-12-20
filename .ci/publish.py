@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 
-BRANCHES = {"sources", "server", "xray-rulesets", "xray-router-rulesets"}
+BRANCHES = {"sources", "server", "xray-rulesets"}
 
 
 def git(*args, data=None):

@@ -10,14 +10,13 @@
 | `sources` | `geosite/*.list`, `geoip/*.list` | Развёрнутые текстовые категории без `include:` |
 | `xray-rulesets` | `geosite.dat`, `geoip.dat`, `*.hash` | Выбранные клиентские категории для Xray/V2Ray |
 | `server` | `geosite.dat`, `geoip.dat`, `*.hash` | Отдельный серверный набор блокировок |
-| `xray-router-rulesets` | `geosite.dat`, `geosite.hash` | Компактный набор для Xray на роутере (OpenWrt) |
 
-Ветки с результатами отделены от кода, чтобы клиенты скачивали только данные. В каждой из четырёх выходных веток сохраняется не больше трёх последних снимков; публикация защищена `--force-with-lease` от перезаписи чужого обновления. Ветка `mihomo-rulesets` больше не обновляется (сборка MRS удалена) и оставлена только для совместимости со старыми ссылками.
+Ветки с результатами отделены от кода, чтобы клиенты скачивали только данные. В каждой из трёх выходных веток сохраняется не больше трёх последних снимков; публикация защищена `--force-with-lease` от перезаписи чужого обновления. Ветка `mihomo-rulesets` больше не обновляется (сборка MRS удалена) и оставлена только для совместимости со старыми ссылками. Также заморожена `xray-router-rulesets`: роутер теперь использует клиентские `xray-rulesets`.
 
 ### Код
 
 - [`.github/workflows/sources.yml`](.github/workflows/sources.yml) — загрузка исходников, разворачивание включений, нормализация и публикация текстовых списков.
-- [`.github/workflows/xray.yml`](.github/workflows/xray.yml), [`server.yml`](.github/workflows/server.yml), [`xray-router.yml`](.github/workflows/xray-router.yml) — сборка выбранных категорий в DAT.
+- [`.github/workflows/xray.yml`](.github/workflows/xray.yml) и [`server.yml`](.github/workflows/server.yml) — сборка выбранных категорий в DAT.
 - [`.github/workflows/apps.yml`](.github/workflows/apps.yml) — независимое обновление `apps.txt`.
 - [`.ci/optimize.py`](.ci/optimize.py) — нормализация доменов, рекурсивные `include:` с атрибутами, удаление доказуемых перекрытий и агрегация CIDR.
 - [`.ci/build_apps.py`](.ci/build_apps.py) — извлечение Android-пакетов, сортировка и удаление повторов без изменения регистра.
@@ -49,9 +48,8 @@
 |---|---|---|
 | Клиентский `xray-rulesets` | `wl`, `category-ru`, `banned`, `private`, `youtube`, `torrent-trackers`, `refilter`, `refilter-community`, `russia-inside`, `category-ai-!cn`, `category-porn`, `speedtest`, `discord`, `telegram`, `additional-telegram-domains`, `category-ip-geo-detect` | `wl`, `ru`, `apple`, `private`, `discord-voice`, `cloudflare`, `telegram`, `additional-telegram-ips` |
 | Серверный `server` | `oisd-big`, `tif-full`, `torrent-trackers` | `abuse` |
-| Роутерный `xray-router-rulesets` | `refilter`, `refilter-community`, `ai`, `porn`, `russia-inside`, `telegram`, `youtube`, `discord`, `additional-telegram-domains`, `banned` | пока не собирается |
 
-Клиентские `category-ru`, `banned`, `ru` берутся из соответствующих `davoyan-*` списков, а `youtube` — из категории v2fly. В роутерном наборе `ai` = `category-ai-!cn`, `porn` = `category-porn`, `telegram` — категория v2fly; остальные имена совпадают с `sources`. Объединённый `abuse-full` остаётся текстовой категорией и доступен конвертерам, но в серверный DAT не включается: OISD и TIF там разделены. `torrent-trackers` (клиентский и серверный DAT) = v2fly `category-public-tracker` + `torrent-extra` + хосты newTrackon/ngosang (без IP).
+Клиентские `category-ru`, `banned`, `ru` берутся из соответствующих `davoyan-*` списков, а `youtube` — из категории v2fly. Объединённый `abuse-full` остаётся текстовой категорией и доступен конвертерам, но в серверный DAT не включается: OISD и TIF там разделены. `torrent-trackers` (клиентский и серверный DAT) = v2fly `category-public-tracker` + `torrent-extra` + хосты newTrackon/ngosang (без IP).
 
 ## Почему преобразования разделены
 
@@ -63,7 +61,7 @@
 
 ## Обновление
 
-`Generate sources (flattened xray + cidr)` запускается ежедневно в **00:00 UTC**, вручную и при изменении workflow, `.ci/` или `data/` в `main`. После завершения запускаются три сборщика форматов: `xray`, `xray-router`, `server`.
+`Generate sources (flattened xray + cidr)` запускается ежедневно в **00:00 UTC**, вручную и при изменении workflow, `.ci/` или `data/` в `main`. После завершения запускаются два сборщика форматов: `xray` и `server`.
 
 `Update INCY Android apps` работает отдельно, ежедневно в **00:15 UTC**, вручную и при изменении своих входных скриптов. Обновляет только `apps.txt` обычным коммитом в `main`; в список попадают уникальные Android-пакеты, а не Windows-процессы.
 
@@ -84,15 +82,12 @@ https://raw.githubusercontent.com/sweep7125/rulesets/sources/geosite/wl.list
 # Список Android-пакетов INCY
 https://cdn.jsdelivr.net/gh/sweep7125/rulesets@main/apps.txt
 
-# Роутерный geosite.dat
-https://raw.githubusercontent.com/sweep7125/rulesets/xray-router-rulesets/geosite.dat
-
 # Серверные DAT
 https://raw.githubusercontent.com/sweep7125/rulesets/server/geosite.dat
 https://raw.githubusercontent.com/sweep7125/rulesets/server/geoip.dat
 ```
 
-Большой серверный `geosite.dat` превышает лимит jsDelivr **20 MB**: для него используйте GitHub Raw. После изменения файлов Xray/router/server/apps workflow запрашивают очистку соответствующего CDN-кеша.
+Большой серверный `geosite.dat` превышает лимит jsDelivr **20 MB**: для него используйте GitHub Raw. После изменения файлов Xray/server/apps workflow запрашивают очистку соответствующего CDN-кеша.
 
 ## Локальные инструменты
 
