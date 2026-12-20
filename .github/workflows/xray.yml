@@ -28,6 +28,7 @@ env:
     youtube:geosite/youtube.list
     torrent-trackers:geosite/torrent-trackers.list
     refilter:geosite/refilter.list
+    refilter-community:geosite/refilter-community.list
     russia-inside:geosite/russia-inside.list
     category-ai-!cn:geosite/category-ai-!cn.list
     category-porn:geosite/category-porn.list

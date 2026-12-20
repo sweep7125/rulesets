@@ -183,9 +183,9 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          # The sources branch uses --target preserve so that downstream
-          # Mihomo rulesets retain their domain/full rules independently of
-          # keyword/regexp rules. Apply the Xray-only coverage reduction here.
+          # The sources branch uses --target preserve so that text lists keep
+          # domain/full rules independently of keyword/regexp rules.
+          # Apply the Xray-only coverage reduction here.
           # Always load the matching optimize.py from main, not from the
           # checked-out server branch.
           cp "$RUNNER_TEMP/server-optimize.py" /tmp/server-inputs/optimize.py

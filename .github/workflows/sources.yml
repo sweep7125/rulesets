@@ -201,7 +201,7 @@ jobs:
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/domains/banned.txt" "_inputs/davoyan-banned.src"
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/domains/category-ru.txt" "_inputs/davoyan-category-ru.src"
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/domains/wl-ru.txt" "_inputs/davoyan-wl-ru.src"
-            # Additional Mihomo sources, kept separate from existing categories.
+            # Additional sources, kept separate from existing categories.
             # torrent-trackers: live public tracker announce URLs.
             "https://newtrackon.com/api/live" "_inputs/newtrackon-live.src"
             "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt" "_inputs/ngosang-trackers.src"
