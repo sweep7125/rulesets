@@ -135,22 +135,6 @@ jobs:
             text
           sparse-checkout-cone-mode: true
           filter: blob:none
-      - name: Checkout Vadim geosite categories at one revision
-        uses: actions/checkout@v7
-        with:
-          repository: vahellame/russia-whitelist-geosite
-          path: vadim-geosite
-          fetch-depth: 1
-          sparse-checkout: data
-          filter: blob:none
-      - name: Checkout Vadim GeoIP categories at one revision
-        uses: actions/checkout@v7
-        with:
-          repository: vahellame/russia-whitelist-geoip
-          path: vadim-geoip
-          fetch-depth: 1
-          sparse-checkout: data
-          filter: blob:none
       - name: Clean output folders in workspace (root geosite/geoip/asn)
         run: |
           set -Eeuo pipefail
@@ -216,6 +200,7 @@ jobs:
             # Keep Davoyan names separate from the existing community categories.
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/domains/banned.txt" "_inputs/davoyan-banned.src"
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/domains/category-ru.txt" "_inputs/davoyan-category-ru.src"
+            "https://raw.githubusercontent.com/Davoyan/xray-routing/main/domains/wl-ru.txt" "_inputs/davoyan-wl-ru.src"
             # Additional Mihomo sources, kept separate from existing categories.
             # torrent-trackers: live public tracker announce URLs.
             "https://newtrackon.com/api/live" "_inputs/newtrackon-live.src"
@@ -227,7 +212,7 @@ jobs:
             "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif-onlydomains.txt" "_inputs/tif-full.src"
           )
           get_parallel "${downloads[@]}"
-          for name in oisd-big tif-full davoyan-banned davoyan-category-ru newtrackon-live ngosang-trackers; do
+          for name in oisd-big tif-full davoyan-banned davoyan-category-ru davoyan-wl-ru newtrackon-live ngosang-trackers; do
             test -s "_inputs/${name}.src"
           done
           test -s _inputs/additional-telegram-domains.yaml
@@ -256,11 +241,9 @@ jobs:
           dom_xray_preserve _inputs/davoyan-category-ru.src geosite/davoyan-category-ru
           test -s geosite/davoyan-banned.list
           test -s geosite/davoyan-category-ru.list
-          # Match ansible/xray-route-template: whitelist recursively includes Vadim categories.
-          test -s vadim-geosite/data/whitelist
-          dom_xray_preserve vadim-geosite/data/whitelist geosite/wl
+          # Davoyan wl-ru carries "@attr" tags; the xray parser drops them.
+          dom_xray_preserve _inputs/davoyan-wl-ru.src geosite/wl
           test -s geosite/wl.list
-          rm -rf vadim-geosite
           # Additional Telegram classical rules must retain exact/suffix/keyword types.
           python3 - <<'PY'
           from pathlib import Path
@@ -383,38 +366,13 @@ jobs:
             "https://www.spamhaus.org/drop/drop_v4.json" "_inputs/spamhaus-drop-v4.json" \
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/ips/ru.txt" "_inputs/davoyan-ru.src" \
             "https://raw.githubusercontent.com/Davoyan/xray-routing/main/ips/apple.txt" "_inputs/davoyan-apple.src" \
+            "https://raw.githubusercontent.com/Davoyan/xray-routing/main/ips/wl-ru.txt" "_inputs/davoyan-wl-ru-ips.src" \
             "https://raw.githubusercontent.com/v2fly/geoip/release/text/private.txt" "_inputs/v2fly-private.src" \
             "https://raw.githubusercontent.com/legiz-ru/sb-rule-sets/main/discord-voice-ip-list.json" "_inputs/discord-voice.json" \
             "https://raw.githubusercontent.com/Davoyan/mihomo-rule-sets/main/domains/additional-telegram-ips.yaml" "_inputs/additional-telegram-ips.yaml"
-          for name in as-ip-blocks.tar.gz spamhaus-drop-v4.json davoyan-ru.src davoyan-apple.src v2fly-private.src additional-telegram-ips.yaml discord-voice.json; do
+          for name in as-ip-blocks.tar.gz spamhaus-drop-v4.json davoyan-ru.src davoyan-apple.src davoyan-wl-ru-ips.src v2fly-private.src additional-telegram-ips.yaml discord-voice.json; do
             test -s "_inputs/${name}"
           done
-      - name: Prepare mandatory Vadim IPv4 components
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          python3 - <<'PY'
-          import ipaddress
-          from pathlib import Path
-          combined = []
-          for category in ("vk", "yandex", "other"):
-              source = Path('vadim-geoip/data') / category
-              networks = []
-              for lineno, raw in enumerate(source.read_text(encoding='utf-8-sig').splitlines(), 1):
-                  line = raw.split('#', 1)[0].strip()
-                  if not line:
-                      continue
-                  try:
-                      network = ipaddress.ip_network(line, strict=False)
-                  except ValueError as error:
-                      raise SystemExit(f'{source}:{lineno}: invalid WL network: {line!r}') from error
-                  if network.version == 4:
-                      networks.append(str(network))
-              if not networks:
-                  raise SystemExit(f'{source}: mandatory WL component has no IPv4 networks')
-              combined.extend(networks)
-          Path('_inputs/wl-ips.src').write_text('\n'.join(combined) + '\n', encoding='utf-8')
-          PY
       - name: Normalize external IP sources → CIDR lists in geoip/
         run: |
           set -Eeuo pipefail
@@ -438,10 +396,8 @@ jobs:
             _inputs/discord-voice.json > _inputs/discord-voice.src
           ip_opt_geoip _inputs/discord-voice.src geoip/discord-voice
           test -s geoip/discord-voice.list
-          # The preceding step validates each mandatory component before union.
-          ip_opt_geoip _inputs/wl-ips.src geoip/wl
+          ip_opt_geoip _inputs/davoyan-wl-ru-ips.src geoip/wl
           test -s geoip/wl.list
-          rm -rf vadim-geoip
           # Spamhaus DROP is JSON Lines. Extract only IPv4 CIDRs.
           jq -r 'select(.cidr? != null) | .cidr' \
             _inputs/spamhaus-drop-v4.json \

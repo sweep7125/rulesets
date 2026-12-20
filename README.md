@@ -36,9 +36,7 @@
 | [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip), ветка `release` | Текстовые GeoIP-категории |
 | [Re-filter-lists](https://github.com/1andrevich/Re-filter-lists) | Доменные и IP-списки `refilter`, `refilter-community` |
 | [itdoginfo/allow-domains](https://github.com/itdoginfo/allow-domains) | `russia-inside`, `google-ai`, категории и сервисы `allow-*` |
-| [Davoyan/xray-routing](https://github.com/Davoyan/xray-routing) | `davoyan-banned`, `davoyan-category-ru`, `davoyan-ru` |
-| [vahellame/russia-whitelist-geosite](https://github.com/vahellame/russia-whitelist-geosite) | `wl`: содержимое `whitelist` вместе с включёнными категориями |
-| [vahellame/russia-whitelist-geoip](https://github.com/vahellame/russia-whitelist-geoip) | IPv4 `wl`: объединение `vk`, `yandex`, `other` |
+| [Davoyan/xray-routing](https://github.com/Davoyan/xray-routing) | `davoyan-banned`, `davoyan-category-ru`, `davoyan-ru`; `wl` = `domains/wl-ru.txt` (атрибуты `@…` отбрасываются) и `ips/wl-ru.txt` |
 | [OISD](https://github.com/sjhgvr/oisd), [HaGeZi TIF](https://github.com/hagezi/dns-blocklists) | `oisd-big`, `oisd-small`, `tif-full`; их объединение `abuse-full` = OISD Big + TIF Full |
 | [Spamhaus DROP](https://www.spamhaus.org/drop/) | IPv4-категория `geoip/abuse.list` |
 | [newTrackon](https://newtrackon.com) `api/live`, [ngosang/trackerslist](https://github.com/ngosang/trackerslist) `trackers_all.txt` | Хосты живых публичных трекеров для `torrent-trackers` |
