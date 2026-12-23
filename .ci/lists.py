@@ -158,10 +158,11 @@ def build_geosite(inputs, data, out):
     combine("abuse-full", published("oisd-big"), published("tif-full"))
     for src, dst in custom_lists(data / "geosite", out):
         optimize.write_rules(dst, optimize.clean_rules(src))
-    for name in TRACKERS:
-        check_size(inputs / f"trackers-{name}", 1)
-    combine("torrent-trackers", published("category-public-tracker"), published("torrent-extra"),
-            *(tracker_rules(inputs / f"trackers-{name}") for name in TRACKERS))
+    trackers = {name: list(published(name)) for name in ("category-public-tracker", "torrent-extra")}
+    trackers |= {name: list(tracker_rules(inputs / f"trackers-{name}")) for name in TRACKERS}
+    if empty := [name for name, rules in trackers.items() if not rules]:
+        raise ValueError(f"torrent-trackers: no rules from {', '.join(empty)}")
+    combine("torrent-trackers", *trackers.values())
 
 
 def build_geoip(inputs, data, out):
