@@ -100,6 +100,8 @@ def geosite_entries(path, regexps):
     rules = []
     for line in read_list(path):
         kind, _, value = line.partition(":")
+        if kind == "keyword":
+            value = value.lower()
         if kind not in KINDS or kind in VALUES and VALUES[kind].fullmatch(value) is None:
             raise ValueError(f"{path}: rule cannot be written to a DAT: {line!r}")
         rules.append((kind, value))

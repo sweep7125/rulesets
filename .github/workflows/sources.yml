@@ -38,6 +38,8 @@ jobs:
     steps:
       - name: Checkout scripts and local lists
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # the current branch, also when an old run is repeated
 
       - name: Checkout v2fly/domain-list-community
         uses: actions/checkout@v7

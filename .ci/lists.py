@@ -132,7 +132,7 @@ def check_size(path, minimum):
 def custom_lists(data, out):
     """Yield (input, output) for local lists; the same name replaces a category."""
     for src in sorted(path for path in data.rglob("*") if path.is_file()):
-        dst = out / src.relative_to(data).with_suffix(".list")
+        dst = out / f"{src.relative_to(data)}.list"
         dst.parent.mkdir(parents=True, exist_ok=True)
         yield src, dst
 
@@ -158,6 +158,8 @@ def build_geosite(inputs, data, out):
     combine("abuse-full", published("oisd-big"), published("tif-full"))
     for src, dst in custom_lists(data / "geosite", out):
         optimize.write_rules(dst, optimize.clean_rules(src))
+    for name in TRACKERS:
+        check_size(inputs / f"trackers-{name}", 1)
     combine("torrent-trackers", published("category-public-tracker"), published("torrent-extra"),
             *(tracker_rules(inputs / f"trackers-{name}") for name in TRACKERS))
 

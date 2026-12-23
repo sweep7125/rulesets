@@ -116,7 +116,7 @@ def xray_rules(path):
         if kind in ("full", "domain"):
             value = normalize_domain(value)
         elif kind not in ("keyword", "regexp"):
-            raise ValueError(f"{path}: unknown rule type: {line!r}")
+            value = ""
         if value:
             yield kind, value
         else:
