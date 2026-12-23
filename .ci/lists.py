@@ -201,6 +201,8 @@ def build_asn(archive, out, minimum=MIN_ASNS):
                     raise ValueError(f"invalid or duplicate ASN in {member.name}: {asn!r}")
                 seen.add(asn)
                 prefixes = entry["prefixes"]["ipv4"]
+                if not isinstance(prefixes, list) or not all(isinstance(text, str) and "/" in text for text in prefixes):
+                    raise ValueError(f"invalid IPv4 prefixes in {member.name}")
                 if not prefixes:
                     continue
                 directory = out / str(asn // 1000)  # keeps directories under 1000 files
