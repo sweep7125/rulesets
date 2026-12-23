@@ -15,7 +15,7 @@ on:
 
 # Never cancel: a run publishes three branches one after another.
 concurrency:
-  group: build-lists
+  group: build-lists-${{ github.ref }} # a dry run must not replace a waiting run of main
   cancel-in-progress: false
 
 permissions:
@@ -75,16 +75,21 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: .ci/publish.sh sources "$RUNNER_TEMP/lists" 'Update sources (geosite + geoip + asn)'
 
-      # One failed publication must not hold back the other branches.
-      - name: Build DAT files
-        id: dat
+      # Each DAT branch is built and published on its own: a failure must not hold back the others.
+      - name: Build xray-rulesets
+        id: xray
         if: ${{ !cancelled() && steps.lists.outcome == 'success' }}
-        run: python3 .ci/dat.py "$RUNNER_TEMP/lists" "$RUNNER_TEMP/dat"
+        run: python3 .ci/dat.py xray-rulesets "$RUNNER_TEMP/lists" "$RUNNER_TEMP/xray-rulesets"
 
       - name: Publish xray-rulesets
-        if: ${{ !cancelled() && steps.dat.outcome == 'success' && github.ref == 'refs/heads/main' }}
-        run: .ci/publish.sh xray-rulesets "$RUNNER_TEMP/dat/xray-rulesets" 'Update Xray geofiles'
+        if: ${{ !cancelled() && steps.xray.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        run: .ci/publish.sh xray-rulesets "$RUNNER_TEMP/xray-rulesets" 'Update Xray geofiles'
+
+      - name: Build server
+        id: server
+        if: ${{ !cancelled() && steps.lists.outcome == 'success' }}
+        run: python3 .ci/dat.py server "$RUNNER_TEMP/lists" "$RUNNER_TEMP/server"
 
       - name: Publish server
-        if: ${{ !cancelled() && steps.dat.outcome == 'success' && github.ref == 'refs/heads/main' }}
-        run: .ci/publish.sh server "$RUNNER_TEMP/dat/server" 'Update server geofiles'
+        if: ${{ !cancelled() && steps.server.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        run: .ci/publish.sh server "$RUNNER_TEMP/server" 'Update server geofiles'

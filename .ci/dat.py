@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build geosite.dat and geoip.dat for each output branch from the text lists."""
+"""Build geosite.dat and geoip.dat of one output branch from the text lists."""
 import argparse
 import hashlib
 import ipaddress
@@ -130,24 +130,23 @@ def encode(categories, entries):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("branch", choices=BRANCHES)
     parser.add_argument("lists", type=Path, help="directory with geosite/ and geoip/")
-    parser.add_argument("out", type=Path, help="gets one directory per branch")
+    parser.add_argument("out", type=Path, help="new directory for the files of the branch")
     args = parser.parse_args()
     regexps = []
     readers = {
         "geosite": lambda name: geosite_entries(args.lists / "geosite" / f"{name}.list", regexps),
         "geoip": lambda name: geoip_entries(args.lists / "geoip" / f"{name}.list"),
     }
-    for branch, files in BRANCHES.items():
-        directory = args.out / branch
-        directory.mkdir(parents=True)
-        for name, categories in files.items():
-            content = encode(categories, readers[name])
-            if len(content) >= GITHUB_FILE_LIMIT:
-                raise ValueError(f"{branch}/{name}.dat: {len(content)} bytes, GitHub rejects files over 100 MB")
-            (directory / f"{name}.dat").write_bytes(content)
-            (directory / f"{name}.hash").write_text(hashlib.sha256(content).hexdigest())
-            print(f"{branch}/{name}.dat: {len(content)} bytes")
+    args.out.mkdir(parents=True)
+    for name, categories in BRANCHES[args.branch].items():
+        content = encode(categories, readers[name])
+        if len(content) >= GITHUB_FILE_LIMIT:
+            raise ValueError(f"{name}.dat: {len(content)} bytes, GitHub rejects files over 100 MB")
+        (args.out / f"{name}.dat").write_bytes(content)
+        (args.out / f"{name}.hash").write_text(hashlib.sha256(content).hexdigest())
+        print(f"{args.branch}/{name}.dat: {len(content)} bytes")
     check_regexps(regexps)
 
 
