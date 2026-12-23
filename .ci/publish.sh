@@ -15,11 +15,7 @@ else
   (( status == 2 )) || { echo "Cannot fetch $branch" >&2; exit 1; }
 fi
 
-export GIT_INDEX_FILE="${RUNNER_TEMP:-/tmp}/publish-$branch.index"
-git read-tree --empty
-git --work-tree="$directory" add -A
-tree="$(git write-tree)"
-unset GIT_INDEX_FILE
+tree="$(python3 "$ci/tree.py" "$directory")"
 python3 "$ci/publish.py" --branch "$branch" --tree "$tree" --expected "$head" \
   --message "$message $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 

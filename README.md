@@ -20,7 +20,7 @@
 - [`.ci/lists.py`](.ci/lists.py) — адреса всех источников, минимальные размеры списков и сборка ветки `sources`.
 - [`.ci/optimize.py`](.ci/optimize.py) — нормализация доменов, рекурсивные `include:` с атрибутами, удаление перекрытий и агрегация CIDR.
 - [`.ci/dat.py`](.ci/dat.py) — состав и сборка `geosite.dat` и `geoip.dat`; [`check_regexps.go`](.ci/check_regexps.go) проверяет, что регулярные выражения компилируются в Go, как в Xray.
-- [`.ci/publish.sh`](.ci/publish.sh) — публикация папки в ветку и очистка кеша jsDelivr.
+- [`.ci/publish.sh`](.ci/publish.sh) — публикация папки в ветку и очистка кеша jsDelivr; [`tree.py`](.ci/tree.py) быстро записывает папку в Git.
 - [`.ci/build_apps.py`](.ci/build_apps.py) — извлечение Android-пакетов, сортировка и удаление повторов без изменения регистра.
 - [`.ci/publish.py`](.ci/publish.py) — защита от перезаписи чужого обновления и ограничение истории выходных веток.
 - [`data/`](data/README.md) — точка расширения локальными доменными и IP-списками. Сейчас там только `torrent-extra`, переопределений нет.
