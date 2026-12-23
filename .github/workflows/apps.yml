@@ -20,6 +20,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
       - name: Checkout main builder
         uses: actions/checkout@v7
@@ -76,6 +77,7 @@ jobs:
         env:
           REPOSITORY: ${{ github.repository }}
         run: |
-          set -Eeuo pipefail
+          # apps.txt is already published: a CDN failure only delays it.
           curl -fsS --retry 3 --connect-timeout 10 --max-time 30 \
-            "https://purge.jsdelivr.net/gh/${REPOSITORY}@main/apps.txt"
+            "https://purge.jsdelivr.net/gh/${REPOSITORY}@main/apps.txt" ||
+            echo '::warning::jsDelivr purge failed: apps.txt'
