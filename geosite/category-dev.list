@@ -610,6 +610,7 @@ domain:v8project.org
 domain:vagrantcloud.com
 domain:vagrantup.com
 domain:vaultproject.io
+domain:vercel-analytics.com
 domain:vercel-dns.com
 domain:vercel-insights.com
 domain:vercel-status.com
@@ -619,6 +620,7 @@ domain:vercel.blog
 domain:vercel.com
 domain:vercel.dev
 domain:vercel.events
+domain:vercel.link
 domain:vercel.live
 domain:vercel.pub
 domain:vercel.sh
