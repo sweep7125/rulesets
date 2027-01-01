@@ -259,6 +259,7 @@ domain:qeodns.net
 domain:qidian.com
 domain:qlivecdn.com
 domain:qlogo.cn
+domain:qmail.com
 domain:qpic.cn
 domain:qq.com
 domain:qq.design
@@ -278,6 +279,7 @@ domain:rmwxgame.com
 domain:roblox.cn
 domain:robloxdev.cn
 domain:rongshuxia.com
+domain:rtxapp.com
 domain:rumt-sg.com
 domain:rumt-us.com
 domain:rumt-zh.com
@@ -422,11 +424,14 @@ domain:tencentgames.com
 domain:tencentid.com
 domain:tencentidentity.com
 domain:tencentmaas.com
+domain:tencentmeeting.cn
+domain:tencentmeeting.com
 domain:tencentmiying.com
 domain:tencentmusic.com
 domain:tencentproxy.com
 domain:tencentrio.com
 domain:tencentstart.com
+domain:tencentsuite.com
 domain:tencenttid.com
 domain:tencentwemeet.club
 domain:tencentwepark.com
@@ -499,6 +504,7 @@ domain:wxcloudrun.com
 domain:wxgateway.com
 domain:wxlivecdn.com
 domain:wxmpurl.cn
+domain:wxworklive.com
 domain:xiangrikuijianzhan.com
 domain:xiangrikuisite.com
 domain:ximalaya.com

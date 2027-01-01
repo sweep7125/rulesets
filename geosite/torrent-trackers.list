@@ -31,8 +31,8 @@ full:dht.bt251.com
 full:dht.ftorrent.com
 full:discover.curiousfacts.blog
 full:echostar.ddnsfree.com
-full:edgev.duckdns.org
 full:exodus.desync.com
+full:freepbx-saltocasa.ddns.net
 full:home.yxgz.club
 full:irrenhaus.dyndns.dk
 full:isk.richardsw.club
@@ -71,7 +71,6 @@ full:torrent.opiums.eu
 full:torrent.ubuntu.com
 full:torrents.artixlinux.org
 full:tr.abir.ga
-full:tr.btube3.com
 full:tr.doogh.club
 full:tr.highstar.shop
 full:tr.nyacat.pw
@@ -99,6 +98,7 @@ full:tracker.doko.moe
 full:tracker.ducks.party
 full:tracker.dump.cl
 full:tracker.edkj.club
+full:tracker.enitin.xyz
 full:tracker.fansub.id
 full:tracker.fastpeer.top
 full:tracker.fatkhoala.org
@@ -113,7 +113,6 @@ full:tracker.halfchub.club
 full:tracker.hdarea.club
 full:tracker.hismz.cn
 full:tracker.internetwarriors.net
-full:tracker.iperson.xyz
 full:tracker.ipfsscan.io
 full:tracker.ipv6tracker.org
 full:tracker.iro.moe
@@ -162,6 +161,7 @@ full:tracker.zond.org
 full:tracker.zum.bi
 full:ttk2.nbaonlineservice.com
 full:udp-tracker.shittyurl.org
+full:utracker.pbh-btn.com
 full:wegkxfcivgx.ydns.eu
 full:h4.trakx.nibba.trade
 full:retracker.hq.ertelecom.ru
@@ -169,6 +169,7 @@ full:retracker.ip.ncnet.ru
 full:router.bt.ouinet.work
 full:torrent.tracker.durukanbal.com
 full:tracker.novaopcj.eu.org
+full:tracker.swarm.vrma.dev
 full:dht.wifi.pps.univ-paris-diderot.fr
 domain:004430.xyz
 domain:0123456789nonexistent.com
@@ -212,6 +213,7 @@ domain:nyaatracker.com
 domain:ohys.net
 domain:ololosh.space
 domain:opentor.net
+domain:opentor.org
 domain:opentracker.xyz
 domain:opentrackr.org
 domain:peckservers.com

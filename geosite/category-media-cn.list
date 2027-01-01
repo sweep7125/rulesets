@@ -36,9 +36,12 @@ domain:bkeconomy.com
 domain:bowangcaijing.cn
 domain:btime.com
 domain:cailianpress.com
+domain:caiwennews.com
 domain:caixin.com
 domain:cankaoxiaoxi.com
 domain:cbinews.com
+domain:cbndata.com
+domain:cbnweek.com
 domain:ccidcom.com
 domain:cctime.com
 domain:cctv.cn
@@ -73,10 +76,12 @@ domain:cih-index.com
 domain:ckxx.net
 domain:cls.cn
 domain:cmgadx.com
+domain:cnfin.com
 domain:cnfol.com
 domain:cnfolimg.com
 domain:cnfood.cn
 domain:cnhubei.com
+domain:cnledw.com
 domain:cnmo.com
 domain:cnpharm.com
 domain:cnr.cn
@@ -114,6 +119,8 @@ domain:dianzhenkeji.com
 domain:dili360.com
 domain:dingxinwen.cn
 domain:donews.com
+domain:dramx.com
+domain:dtcj.com
 domain:dutenews.com
 domain:dzng.com
 domain:dzwww.com
@@ -233,7 +240,9 @@ domain:leiphone.com
 domain:liangtv.cn
 domain:livechina.cn
 domain:livechina.com
+domain:lmtw.com
 domain:mcndata.cn
+domain:mengya.com
 domain:miercn.com
 domain:minapp.com
 domain:mnw.cn
@@ -246,7 +255,10 @@ domain:news.cn
 domain:newscdn.cn
 domain:newsimg.cn
 domain:newssc.org
+domain:nfncb.cn
+domain:nfnews.com
 domain:nfpeople.com
+domain:nfzmy.com
 domain:oeeee.com
 domain:ofweek.com
 domain:olympicchannelchina.cn
@@ -328,6 +340,7 @@ domain:tmtsmartrun.com
 domain:toodaylab.com
 domain:topnews.cn
 domain:traveldaily.cn
+domain:trendforce.cn
 domain:tvcc.cn
 domain:upsort.com
 domain:vbdata.cn
@@ -335,7 +348,9 @@ domain:vcbeat.top
 domain:wallstcn.com
 domain:wallstreetcn.com
 domain:weiphone.net
+domain:weiyangx.com
 domain:wfdata.club
+domain:whb.cn
 domain:win7china.com
 domain:win8china.com
 domain:workercn.cn
@@ -359,6 +374,7 @@ domain:xxcb.cn
 domain:yangshipin.cn
 domain:yangtse.com
 domain:ycwb.com
+domain:yemacaijing.com
 domain:yesky.com
 domain:yeyou.com
 domain:yeyoucdn.com
@@ -385,6 +401,9 @@ domain:bbtnews.com.cn
 domain:bjd.com.cn
 domain:bjnews.com.cn
 domain:caijing.com.cn
+domain:cb.com.cn
+domain:cbjai.com.cn
+domain:cbnet.com.cn
 domain:ccn.com.cn
 domain:ccreports.com.cn
 domain:cctv.com.cn
@@ -399,6 +418,7 @@ domain:chinadevelopment.com.cn
 domain:chinanews.com.cn
 domain:citv.net.cn
 domain:cneo.com.cn
+domain:cnii.com.cn
 domain:cnms.net.cn
 domain:cns.com.cn
 domain:cntv.com.cn
@@ -416,8 +436,10 @@ domain:hexin.com.cn
 domain:iceo.com.cn
 domain:ipanda.com.cn
 domain:jfdaily.com.cn
+domain:jhnews.com.cn
 domain:jiemian.com.cn
 domain:jinantimes.com.cn
+domain:jinhua.com.cn
 domain:jrj.com.cn
 domain:jxnews.com.cn
 domain:kjrb.com.cn
@@ -428,7 +450,9 @@ domain:pcauto.com.cn
 domain:pchouse.com.cn
 domain:pconline.com.cn
 domain:people.com.cn
+domain:rmlt.com.cn
 domain:scol.com.cn
+domain:sumg.com.cn
 domain:techweb.com.cn
 domain:tidenews.com.cn
 domain:tigeek.net.cn
